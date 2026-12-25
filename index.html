@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commercial building concept</title>
-<meta name="claude:search" content="Concept design for a 35 by 150 foot commercial plot: one building with a lane running through it, a semi-basement gym with a double-height glass entrance, a tyre showroom with a side entrance from the lane, and six guest rooms reached from the lane by a rear stair. Realistic renders by day and dusk, an interactive 3D model, scaled floor plans with the column grid and a site plan. Similar to an architect's concept presentation with signage ideas.">
+<meta name="claude:search" content="Concept design for a 35 by 150 foot commercial plot: one building with a lane running through it, a semi-basement gym with a double-height glass entrance, the XYG showroom with a side entrance from the lane, and six guest rooms reached from the lane by a rear stair. Realistic renders by day and dusk, an interactive 3D model, scaled floor plans with the column grid and a site plan. Similar to an architect's concept presentation with signage ideas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -40,6 +40,8 @@ p{max-width:70ch}
  .gal::-webkit-scrollbar{display:none}.gal figure{flex:0 0 86%;scroll-snap-align:center}.gal img{border-radius:8px}.gal figcaption{padding-inline:2px}}
 .galhint{display:none;color:#9fb0bc;font-size:13px;padding:6px max(5vw,16px) 0}
 @media(max-width:800px){.galhint{display:block}}
+.inthead{padding:clamp(24px,3vw,40px) max(5vw,16px) 12px;color:#f3f1ee}.inthead h2{margin:0 0 4px}.inthead p{margin:0;color:#cdd5db}
+@media(min-width:801px){.gal2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #lb{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:#0b0f12;color:#fff}
 #lb::backdrop{background:#0b0f12}
 #lb img{width:100%;height:100%;object-fit:contain;display:block}
@@ -116,19 +118,28 @@ body.shot #views,body.shot #hint,body.shot .tag,body.shot #fs{display:none}
 <body>
 <header class="band" id="intro">
  <div class="wrap">
-  <div class="hrow"><h1>One building with the lane inside: gym below, tyre showroom at the street, guest rooms above</h1><button id="introBtn" aria-expanded="true" aria-controls="introP"><span class="bt">Hide intro</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <div class="hrow"><h1>One building with the lane inside: gym below, XYG showroom at the street, guest rooms above</h1><button id="introBtn" aria-expanded="true" aria-controls="introP"><span class="bt">Hide intro</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
   <p id="introP">A 35′ × 50′ block on a 35′ × 150′ plot. The 9′ lane enters through a gateway in the facade, runs under the first floor and opens into a courtyard. From the lane, side steps lead up into the showroom and the rear stair leads up to the rooms. The gym gets its own double-height glass entrance on the street.</p>
  </div>
 </header>
 
 <section class="hero" id="renders">
-  <figure class="lead"><img src="renders/dusk-street.jpg" alt="The finished building at dusk from across the road: lit tyre showroom, double-height gym entrance with a vertical GYM sign, lane gateway with a STAY sign"><figcaption>Dusk, from across the road. Gateway to the lane and rooms on the left, tyre showroom in the middle, gym entrance on the right. These renders use the same model as the plans below; the signs are placeholders.</figcaption></figure>
+  <figure class="lead"><img src="renders/dusk-street.jpg" alt="The finished building at dusk from across the road: lit XYG showroom, double-height gym entrance with a vertical GYM sign, lane gateway with a STAY sign"><figcaption>Dusk, from across the road. Gateway to the lane and rooms on the left, XYG showroom in the middle, gym entrance on the right. These renders use the same model as the plans below; the signs are placeholders.</figcaption></figure>
   <div class="gal">
    <figure><img src="renders/day-street.jpg" alt="The building by day from the front-left" loading="lazy"><figcaption>Afternoon, same corner.</figcaption></figure>
    <figure><img src="renders/day-front.jpg" alt="The building by day from the front-right, showing the gym entrance" loading="lazy"><figcaption>The gym's glass entrance and blade sign.</figcaption></figure>
    <figure><img src="renders/dusk-lane.jpg" alt="Looking down the lane through the gateway at dusk, courtyard beyond" loading="lazy"><figcaption>Inside the gateway at dusk: courtyard, showroom side steps, rear stair to the rooms.</figcaption></figure>
   </div>
   <div class="galhint">Swipe for more. Tap any image to view it full screen.</div>
+</section>
+<section class="hero" id="interiors" aria-labelledby="intH">
+  <div class="inthead"><h2 id="intH">Inside</h2><p>The gym, the showroom and a guest room, rendered from the same model.</p></div>
+  <div class="gal gal2">
+   <figure><img src="renders/gym-strength.jpg" alt="Gym interior: power racks on lifting platforms, dumbbell rack along a mirror wall, cable station, dark ceiling with LED strips and ducts" loading="lazy"><figcaption>Gym · strength zone, with power racks, dumbbells and a mirror wall. Cardio runs along the lane windows on the left.</figcaption></figure>
+   <figure><img src="renders/gym-cardio.jpg" alt="Gym interior from reception: treadmills and bikes under high windows, strength zone and turf beyond" loading="lazy"><figcaption>Gym · from reception, with treadmills and bikes under the high lane windows.</figcaption></figure>
+   <figure><img src="renders/showroom.jpg" alt="XYG showroom interior: display islands with pendant lights, backlit wall shelving, oak slat logo wall, glass front to the street" loading="lazy"><figcaption>XYG showroom · display islands, backlit shelving and the logo wall.</figcaption></figure>
+   <figure><img src="renders/room.jpg" alt="Guest room interior: upholstered bed, side lamps, TV wall, wardrobe, window to the street" loading="lazy"><figcaption>Guest room · Room 2, facing the street.</figcaption></figure>
+  </div>
 </section>
 <dialog id="lb" aria-label="Render, full screen"><img alt=""><button type="button" id="lbX">Close</button></dialog>
 
@@ -165,7 +176,7 @@ body.shot #views,body.shot #hint,body.shot .tag,body.shot #fs{display:none}
   <p class="lede">Three doors on one facade, each with a sign that reads from across the road and down the street.</p>
   <div class="signs">
    <div class="g"><h3>Gym · right</h3><p>A 17′-tall glass hall with a wide straight stair down to the gym, lit at night so the stair itself advertises. A 22′ vertical blade sign stands at the corner, readable from both directions along the road, and there's a lit graphic wall inside.</p></div>
-   <div><h3>Tyre showroom · middle</h3><p>A full-width lit fascia over the porch, with stacked tyres and wheel displays behind 18′ of glass. A tyre brand usually supplies its own dealer fascia and colours, so this band is sized to take any brand's standard board.</p></div>
+   <div><h3>XYG showroom · middle</h3><p>A full-width lit fascia over the porch, and 18′ of glass showing display islands, backlit wall shelving and an XYG logo wall at the back. The band takes any standard brand board.</p></div>
    <div><h3>Stay · left</h3><p>A lit sign on the gateway lintel marks the guest entrance. Guests walk in under the first floor, past the courtyard, to the rear stair. That keeps guests apart from gym and shop customers.</p></div>
   </div>
  </div>
@@ -226,7 +237,7 @@ body.shot #views,body.shot #hint,body.shot .tag,body.shot #fs{display:none}
     <li><b>Local bylaws</b>Setbacks, coverage, FAR, basement height above ground and parking. A front setback would move the facade back.</li>
     <li><b>Which way the plot faces</b>The lane is on the left only as a placeholder. Mirror the plan if the right side suits better.</li>
     <li><b>Soil test and water table</b>These decide the basement depth and the foundation.</li>
-    <li><b>The tenant's signage rules</b>A tyre brand's dealer kit fixes the fascia size, colours and lighting. Get it before finalising the porch beam.</li>
+    <li><b>The tenant's signage rules</b>A brand's shop-fit kit usually fixes the fascia size, colours and lighting. Get it before finalising the porch beam.</li>
     <li><b>Lift</b>None is drawn. If guests need one, it fits beside the rear stair, off the lane.</li>
    </ol>
   </div>
@@ -256,7 +267,7 @@ const FL={
    r('Gym entrance hall',27,0,8,6,'gym',{open:1,small:1,ext:1}),r('Grand stair down to gym',27,6,8,14,'stair',{ext:1,z0:0}),
    r('Cash & trial',27,20,8,15,'retail'),r('Rear stair',9,35,8,15,'stair',{z0:0}),
    r('Stock room',17,35,10,15,'svc'),r('Office',27,35,8,7,'svc',{small:1}),r('Staff WC',27,42,8,8,'wet',{small:1})],
-  doors:[D('h',14,6,3,1),D('h',20,6,-3,1),D('v',14.5,23.5,3,1),D('v',9,22,6,1,1),D('v',9,35.5,3,-1),D('h',10.5,35,3,-1),D('h',20,35,3,1),D('h',29,35,3,1),D('h',29,42,2.5,1),
+  doors:[D('h',14,6,3,1),D('h',20,6,-3,1),D('v',14.5,23.5,3,1),D('v',9,22,6,1,1),D('v',9,35.5,3,-1),D('h',10.5,35,3,-1),D('h',24,35,2.6,1),D('h',29,35,3,1),D('h',29,42,2.5,1),
    D('v',27,23,3,1),D('h',20,50,3,1),D('h',28.6,0,2.4,1),D('h',33.4,0,-2.4,1)],
   peri:[['h',6,9,27,'glass'],['v',9,6,22,'glass'],['v',9,28,35,'glass'],['v',9,35,50,0,0],['h',50,9,35],['v',35,0,50,0,0],['h',0,27,35,'glass',0],['v',27,0,6,0,0]],
   items:[]},
@@ -273,15 +284,16 @@ const FL={
   items:[]}
 };
 {const B=FL.b.items;
- for(let i=0;i<8;i++)B.push(it(10.2,7.4+i*3.2,6,2.4,1.3,'machine'));
- B.push(it(18,7.5,4.5,4.5,7.5,'rack'),it(22.2,7.5,4.5,4.5,7.5,'rack'),it(18.5,14,1.5,4,1.5,'sofa'),it(24.5,14,1.5,4,1.5,'sofa'),it(18,19.5,4,4,6,'rack'),it(23,20,3.5,3,5,'machine'),it(17.6,28.4,9,1.2,3,'rack'),
+ for(let i=0;i<5;i++)B.push(it(10.6,7.2+i*3.2,5.8,2.4,1,'tread'));
+ for(let i=0;i<4;i++)B.push(it(12,23.6+i*2.6,3.6,1.8,1,'bike'));
+ B.push(it(18,7.2,8.6,1.6,2.6,'rack'),it(18.2,10.6,4.8,4.8,7.6,'rack'),it(18.2,17,4.8,4.8,7.6,'rack'),it(24.6,11,1,4,1.7,'rack'),it(24.6,17,1,4,1.7,'rack'),it(18.2,23.5,8.1,1.5,8,'rack'),
   it(28,26,6,1.8,3.5,'wood'),it(34,20.6,.8,8.5,6.5,'metal'),it(18,31,4,6,.3,'mat'),it(22.5,31,4,6,.3,'mat'),
   it(18,43,7,1.4,1.5,'wood'),it(17.8,48.8,7.6,.9,6.5,'metal'),it(27,43,7,1.4,1.5,'wood'),it(26.8,48.8,7.6,.9,6.5,'metal'),it(28,32,6,4,5,'metal'));}
 {const G=FL.g.items;
- G.push(it(25.8,8,.9,26,7,'shelf'),it(15.5,7.5,.9,10,7,'shelf'),it(28,22,6,1.8,3.5,'wood'),it(28,29,3,4.8,7,'wall'),it(31.6,29,3,4.8,7,'wall'),
+ G.push(it(26.1,8,.9,11.6,8.8,'shelf'),it(26.1,20.4,.9,14.1,8.8,'shelf'),it(11.2,10.5,4.2,3.5,3,'plinth'),it(18.5,10.5,4.5,3.5,3,'plinth'),it(18.5,19.5,4.5,4.5,3,'plinth'),it(10.2,30.6,5.4,2,3.5,'plinth'),it(9.4,15.5,2.1,5,2.8,'sofa'),it(28,22,6,1.8,3.5,'wood'),it(28,29,3,4.8,7,'wall'),it(31.6,29,3,4.8,7,'wall'),
   it(17.6,35.6,9,1.2,7,'shelf'),it(17.6,48.4,9,1.2,7,'shelf'),it(29,38,4,2,2.5,'wood'));}
 {const F=FL.f.items;
- F.push(it(.75,1.2,6.5,5.5,1.8,'bed'),it(12.4,1.2,6.5,5.5,1.8,'bed'),it(24.1,1.2,6.5,5.5,1.8,'bed'),it(9.8,18,6.5,5.5,1.8,'bed'),it(17.8,43,6.5,5.5,1.8,'bed'),it(26.8,43,6.5,5.5,1.8,'bed'),
+ F.push(Object.assign(it(5.1,2.4,6.5,5,1.8,'bed'),{flip:1}),it(11.8,2.4,6.5,5,1.8,'bed'),it(23.45,2.4,6.5,5,1.8,'bed'),it(9.8,19.5,6.5,5,1.8,'bed'),it(17.8,43,6.5,5,1.8,'bed'),it(26.8,43,6.5,5,1.8,'bed'),it(15.4,12,2.8,1.9,7.5,'shelf'),it(22.4,1.5,.8,5,1.6,'shelf'),
   it(25.6,17.6,8.8,.8,6,'shelf'),it(26,22,2.4,2.4,3,'metal'),it(29,22,2.4,2.4,3,'metal'),it(8.2,1,3,1.6,2.5,'wood'));}
 const STAIRS=[[9,35,17,50]];
 const GX=[9,22,35],GY=[0,12,24,36,50];
@@ -337,7 +349,6 @@ function planSvg(id){
  for(const m of F.rooms)s+=`<rect x="${m.x}" y="${Y(m.y+m.d)}" width="${m.w}" height="${m.d}" fill="var(--${m.k})" stroke="var(--ink)" stroke-width="${m.open?.1:.3}" ${m.open?'stroke-dasharray=".5 .4" stroke-opacity=".5"':''}/>`;
  if(id==='g'){for(let i=1;i<7;i++){const y=i*5.5/7;s+=`<line x1="9" x2="27" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--mute)" stroke-width=".08"/>`;const x=9+i*5.5/7;s+=`<line x1="${x}" x2="${x}" y1="${Y(28)}" y2="${Y(22)}" stroke="var(--mute)" stroke-width=".08"/>`}}
  for(const i of F.items)s+=`<rect x="${i.x}" y="${Y(i.y+i.d)}" width="${i.w}" height="${i.d}" rx=".15" fill="var(--paper)" fill-opacity=".75" stroke="var(--mute)" stroke-width=".08"/>`;
- if(id==='g')for(const [x,y] of[[12,10],[12,15],[18.5,11],[18.5,16],[12,30.5],[18.5,24],[18.5,29.5],[22,31.5]])s+=`<circle cx="${x}" cy="${Y(y)}" r="1.4" fill="none" stroke="var(--mute)" stroke-width=".35"/>`;
  const lab={b:'Up to lane ±0',g:'Lane ±0 · up & down',f:'Up to roof'}[id];
  STAIRS.forEach(t=>s+=stairSvg(...t,lab));
  if(id!=='f')s+=grandSvg(id==='b'?'Down from street':'Down to gym −7′');
@@ -438,7 +449,8 @@ showPlan('b');
 
 /* ---------- 3D ---------- */
 const host=document.getElementById('viewer');
-const SHOT=(location.hash.match(/^#shot-(\w+)-(\w)$/)||[]);
+const SHOT=(location.hash.match(/^#shot-(\w+)-(\w+)$/)||[]);
+const INT=['gym1','gym2','shop','room'].includes(SHOT[2]);
 const DAY=SHOT[1]!=='dusk';
 if(SHOT.length)document.body.classList.add('shot');
 if(!window.THREE||!THREE.OrbitControls){document.getElementById('load').textContent='The 3D model could not load in this viewer. The plans below are complete.'}
@@ -468,6 +480,13 @@ else{
  mat('machine','#2c3136',{roughness:.5});mat('metal','#8a939b',{metalness:.5,roughness:.45});mat('mat','#3f6d8c');mat('trunk','#6b5440');
  mat('leaf1','#3d5f2a');mat('leaf2','#4b6f33');mat('leaf3','#2f4d22');
  mat('solar','#1f3550',{roughness:.25,metalness:.6});mat('tank','#2a2d30');mat('wall','#f2efe9');mat('tyre','#1c1d1f',{roughness:.75});mat('rim','#b9bec4',{metalness:.85,roughness:.3});
+ mat('concrete','#ffffff',{roughness:.9});mat('mirror','#c4ccd2',{metalness:.95,roughness:.05});mat('ceilD','#2b2e32',{roughness:.95});mat('ledW','#ffffff',{emissive:'#fff4e4',emissiveIntensity:1.5});
+ mat('gymOr','#c8553d',{roughness:.6});mat('rubber','#17181a',{roughness:.85});mat('chrome','#d3d8dc',{metalness:.9,roughness:.18});mat('pad','#1f2226',{roughness:.55});
+ mat('screen','#0c1824',{emissive:'#3f93cc',emissiveIntensity:.7,roughness:.2});mat('plate','#141516',{roughness:.45,metalness:.3});mat('lacq','#f5f3ef',{roughness:.3});mat('oak','#ffffff',{roughness:.55});
+ mat('ceilW','#f7f5f1',{roughness:.95});mat('fabric','#76675a',{roughness:.95});mat('duvet','#f8f6f2',{roughness:.95});mat('throw','#3d5465',{roughness:.95});mat('rug','#b8aa96',{roughness:1});
+ mat('shade','#fff3dc',{emissive:'#ffd9a0',emissiveIntensity:.9});mat('nicheG','#fffaf0',{emissive:'#fff0d4',emissiveIntensity:.85});
+ mat('prod1','#2b3a4a',{roughness:.4});mat('prod2','#c8553d',{roughness:.4});mat('prod3','#e6dccb',{roughness:.5});mat('prod4','#6f7d5f',{roughness:.5});mat('prod5','#1d1f22',{roughness:.3,metalness:.4});
+ mat('curtain','#e9e2d7',{roughness:1});mat('plant','#3f6b35');mat('pot','#d8d2c8');mat('gwall','#34383d',{roughness:.8});
  const TILE={gym:'#565c63',turf:'#5f8a4a',wet:'#cfe0ea',circ:'#d9d4cc',retail:'#e9e4dc',room:'#c49d78',svc:'#cfc8bc',stair:'#bdb6ab',court:'#b9b2a5'};
  for(const k in TILE)mat('t_'+k,TILE[k]);
  /* procedural textures */
@@ -487,8 +506,20 @@ else{
   asph:cv(512,512,(x,w,h)=>{x.fillStyle='#3d4044';x.fillRect(0,0,w,h);blot(x,w,h,30,.3,'#2c2e31');speck(x,w,h,30000,.35,['#25272a','#6b6f74','#55585c'],2.2)},[24,24]),
   grass:cv(512,512,(x,w,h)=>{x.fillStyle='#56743d';x.fillRect(0,0,w,h);blot(x,w,h,40,.35,'#3f5a2b');blot(x,w,h,30,.3,'#789a52');speck(x,w,h,30000,.35,['#2f4720','#8fb062'],2.5)},[10,10]),
   land:cv(512,512,(x,w,h)=>{x.fillStyle='#7d7262';x.fillRect(0,0,w,h);blot(x,w,h,50,.35,'#5d5346');blot(x,w,h,30,.25,'#8f8571');speck(x,w,h,25000,.3,['#4d4438','#a89b85'])},[30,30]),
-  stone:cv(512,512,(x,w,h)=>{x.fillStyle='#b3a491';x.fillRect(0,0,w,h);blot(x,w,h,40,.25,'#8a7c6b');speck(x,w,h,20000,.3,['#6e6254','#d6c9b5'])},[6,6])
+  stone:cv(512,512,(x,w,h)=>{x.fillStyle='#b3a491';x.fillRect(0,0,w,h);blot(x,w,h,40,.25,'#8a7c6b');speck(x,w,h,20000,.3,['#6e6254','#d6c9b5'])},[6,6]),
+  concrete:cv(512,512,(x,w,h)=>{x.fillStyle='#9d9b95';x.fillRect(0,0,w,h);blot(x,w,h,40,.25,'#83817b');blot(x,w,h,30,.2,'#b3b1ab');speck(x,w,h,16000,.25,['#6f6d68','#c4c2bc']);
+    x.fillStyle='#7a7873';x.fillRect(0,h/2-1,w,2);x.fillRect(0,0,w,1.5);x.fillRect(0,0,1.5,h);for(const [a,b] of[[.25,.25],[.75,.25],[.25,.75],[.75,.75]]){x.beginPath();x.arc(a*w,b*h,5,0,7);x.fillStyle='#5f5d59';x.fill()}},[8,8]),
+  oak:cv(512,512,(x,w,h)=>{x.fillStyle='#c39a6b';x.fillRect(0,0,w,h);for(let i=0;i<300;i++){x.globalAlpha=rn(.04,.18);x.fillStyle=Math.random()<.5?'#9a7148':'#dcb88c';x.fillRect(0,Math.random()*h,w,rn(.6,2.5))}x.globalAlpha=1;speck(x,w,h,2000,.1,['#7d5a38'])},[3,3]),
+  t_room:cv(512,512,(x,w,h)=>{const n=6;for(let i=0;i<n;i++){let y0=0;while(y0<w){const L=rn(150,330),v=Math.round(rn(-16,16));x.fillStyle=`rgb(${190+v},${150+v},${108+v})`;x.fillRect(y0,i*h/n,L,h/n);
+     for(let k=0;k<14;k++){x.globalAlpha=rn(.05,.15);x.fillStyle='#8a6440';x.fillRect(y0,i*h/n+Math.random()*h/n,L,1)}x.globalAlpha=1;x.fillStyle='#6d5034';x.fillRect(y0,i*h/n,1.5,h/n);y0+=L}x.fillStyle='#6d5034';x.fillRect(0,i*h/n,w,1.5)}},[6,6]),
+  t_gym:cv(512,512,(x,w,h)=>{x.fillStyle='#202225';x.fillRect(0,0,w,h);speck(x,w,h,26000,.5,['#3b3e42','#4a4e53','#2a2c30','#56626e'],2.4);x.fillStyle='#141517';x.fillRect(0,h/2-1,w,2);x.fillRect(w/2-1,0,2,h);x.fillRect(0,0,w,1.5);x.fillRect(0,0,1.5,h)},[6,6]),
+  t_turf:cv(512,512,(x,w,h)=>{x.fillStyle='#3d6a2f';x.fillRect(0,0,w,h);for(let i=0;i<8;i++){x.globalAlpha=.08;x.fillStyle=i%2?'#2c5222':'#558a42';x.fillRect(i*w/8,0,w/8,h)}x.globalAlpha=1;speck(x,w,h,30000,.35,['#2a4a20','#5e9448'],2)},[10,10]),
+  t_retail:cv(1024,1024,(x,w,h)=>{x.fillStyle='#ebe8e3';x.fillRect(0,0,w,h);blot(x,w,h,30,.15,'#d8d3cb');x.strokeStyle='rgba(120,115,108,.35)';
+    for(let i=0;i<14;i++){x.lineWidth=rn(.6,2.2);x.beginPath();let px=Math.random()*w,py=Math.random()*h;x.moveTo(px,py);for(let k=0;k<6;k++){px+=rn(-160,160);py+=rn(-60,160);x.lineTo(px,py)}x.stroke()}
+    x.fillStyle='#c9c4bc';x.fillRect(0,h/2-1,w,2);x.fillRect(w/2-1,0,2,h);x.fillRect(0,0,w,2);x.fillRect(0,0,2,h)},[8,8]),
+  t_wet:cv(512,512,(x,w,h)=>{const n=4;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=Math.round(rn(-6,6));x.fillStyle=`rgb(${226+v},${230+v},${232+v})`;x.fillRect(i*w/n,j*h/n,w/n,h/n)}x.fillStyle='#b5babd';for(let i=0;i<=n;i++){x.fillRect(i*w/n-1,0,2,h);x.fillRect(0,i*h/n-1,w,2)}},[4,4])
  };
+ for(const k of['t_room','t_gym','t_turf','t_retail','t_wet'])M[k].color.set('#ffffff');
  TX.step=TX.stone;
  for(const k in TX){M[k].map=TX[k];M[k].needsUpdate=true}
  /* sky and reflections */
@@ -502,7 +533,7 @@ else{
     x.fillStyle=DAY?'#a8a196':'#2e2925';for(let i=0;i<9;i++){const w=10+Math.random()*30,h=8+Math.random()*30;x.fillRect(Math.random()*256,128-h,w,h)}}
    else{x.fillStyle=up?skyCol.top:skyCol.gnd;x.fillRect(0,0,256,256)}return c};
   const cube=new T.CubeTexture([face(1),face(1),face(0,1),face(0,0),face(1),face(1)]);cube.encoding=T.sRGBEncoding;cube.needsUpdate=true;
-  for(const k of['glass','glass2','fascia','mullion','metal','rim'])M[k].envMap=cube;}
+  for(const k of['glass','glass2','fascia','mullion','metal','rim','mirror','chrome','screen'])M[k].envMap=cube;}
  const geo=new T.BoxGeometry(1,1,1);
  const box=(x0,y0,x1,y1,z0,z1,m,g)=>{const e=new T.Mesh(geo,typeof m==='string'?M[m]:m);
   e.scale.set(Math.max(Math.abs(x1-x0),.01),Math.max(Math.abs(z1-z0),.01),Math.max(Math.abs(y1-y0),.01));
@@ -512,10 +543,13 @@ else{
  const canv=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c};
  const fitText=(x,txt,w,maxH,weight)=>{let fs=maxH;x.font=`${weight} ${fs}px Archivo, Arial, sans-serif`;while(x.measureText(txt).width>w&&fs>8){fs--;x.font=`${weight} ${fs}px Archivo, Arial, sans-serif`}return fs};
  const SIGN={
-  tyres:emis(canv(2048,310,(x,w,h)=>{x.fillStyle='#16191d';x.fillRect(0,0,w,h);x.fillStyle='#f2c230';x.fillRect(0,h-22,w,22);
-    x.textBaseline='middle';x.textAlign='left';x.fillStyle='#ffffff';fitText(x,'TYRE SHOWROOM',w*.52,150,900);x.fillText('TYRE SHOWROOM',70,h*.44);
-    x.textAlign='right';x.fillStyle='#f2c230';fitText(x,'SALES · FITTING · ALIGNMENT',w*.34,62,600);x.fillText('SALES · FITTING · ALIGNMENT',w-70,h*.44);
-    x.strokeStyle='#f2c230';x.lineWidth=14;x.beginPath();x.arc(w*.6,h*.44,58,0,7);x.stroke();x.lineWidth=6;x.beginPath();x.arc(w*.6,h*.44,30,0,7);x.stroke()}),DAY?.35:1.1),
+  shop:emis(canv(2048,310,(x,w,h)=>{x.fillStyle='#14181d';x.fillRect(0,0,w,h);x.fillStyle='#d8b46a';x.fillRect(0,h-20,w,20);
+    x.textBaseline='middle';x.textAlign='center';x.fillStyle='#ffffff';x.font='900 190px Archivo, Arial, sans-serif';x.fillText('XYG',w*.36,h*.47);
+    x.fillStyle='#d8b46a';x.fillRect(w*.5,h*.22,4,h*.5);x.textAlign='left';x.font='600 92px Archivo, Arial, sans-serif';x.fillText('SHOWROOM',w*.53,h*.47)}),DAY?.35:1.1),
+  xyg:emis(canv(1024,512,(x,w,h)=>{x.fillStyle='#14181d';x.fillRect(0,0,w,h);x.fillStyle='#ffffff';x.textAlign='center';x.textBaseline='middle';x.font='900 250px Archivo, Arial, sans-serif';x.fillText('XYG',w/2,h*.44);
+    x.fillStyle='#d8b46a';x.fillRect(w*.3,h*.74,w*.4,6);x.font='600 46px Archivo, Arial, sans-serif';x.fillText('SHOWROOM',w/2,h*.86)}),1),
+  gymwall:emis(canv(2048,1024,(x,w,h)=>{x.fillStyle='#1b1e22';x.fillRect(0,0,w,h);x.fillStyle='#c8553d';x.fillRect(0,h*.78,w,26);x.fillRect(0,h*.84,w*.6,10);
+    x.fillStyle='#ffffff';x.textAlign='left';x.textBaseline='alphabetic';x.font='900 270px Archivo, Arial, sans-serif';x.fillText('TRAIN HARD.',110,h*.38);x.fillStyle='#c8553d';x.fillText('STAY STRONG.',110,h*.68)}),.9),
   gym:emis(canv(256,1536,(x,w,h)=>{x.fillStyle='#c8553d';x.fillRect(0,0,w,h);x.fillStyle='#ffffff';x.textAlign='center';x.textBaseline='middle';x.font='900 230px Archivo, Arial, sans-serif';
     ['G','Y','M'].forEach((l,i)=>x.fillText(l,w/2,260+i*300));fitText(x,'FITNESS',w*.86,46,700);x.fillText('FITNESS',w/2,1260);x.fillText('CLUB',w/2,1320)}),DAY?.4:1.2),
   stay:emis(canv(1024,376,(x,w,h)=>{x.fillStyle='#1b1f24';x.fillRect(0,0,w,h);x.fillStyle='#f3efe8';x.textAlign='center';x.textBaseline='middle';fitText(x,'STAY',w*.8,130,900);x.fillText('STAY',w/2,h*.4);
@@ -525,8 +559,8 @@ else{
   wall:emis(canv(512,1024,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2b3138');g.addColorStop(1,'#14171a');x.fillStyle=g;x.fillRect(0,0,w,h);
     x.fillStyle='#c8553d';x.fillRect(40,120,12,780);x.fillStyle='#ffffff';x.textAlign='left';x.textBaseline='alphabetic';
     ['TRAIN','HARD.','STAY','STRONG.'].forEach((t,i)=>{fitText(x,t,w-110,120,900);x.fillText(t,80,260+i*170)})}),DAY?.5:1.3),
-  promo:emis(canv(1024,512,(x,w,h)=>{x.fillStyle='#f2c230';x.fillRect(0,0,w,h);x.fillStyle='#16191d';x.textAlign='center';x.textBaseline='middle';fitText(x,'NEW TYRES',w*.8,150,900);x.fillText('NEW TYRES',w/2,h*.36);
-    fitText(x,'WHEEL ALIGNMENT · BALANCING',w*.85,56,700);x.fillText('WHEEL ALIGNMENT · BALANCING',w/2,h*.72)}),DAY?.3:.9)
+  promo:emis(canv(1024,512,(x,w,h)=>{x.fillStyle='#14181d';x.fillRect(0,0,w,h);x.fillStyle='#d8b46a';x.textAlign='center';x.textBaseline='middle';fitText(x,'NEW ARRIVALS',w*.8,130,900);x.fillText('NEW ARRIVALS',w/2,h*.4);
+    x.fillStyle='#ffffff';fitText(x,'XYG · NOW IN STORE',w*.7,56,700);x.fillText('XYG · NOW IN STORE',w/2,h*.72)}),DAY?.3:.9)
  };
 
  /* site */
@@ -552,16 +586,16 @@ else{
 
  /* floors */
  const layers={};
- function wallsFrom(F,z,h,g){
+ function wallsFrom(F,z,h,g,noPeri){
   const t=.35;
   const cut=(o,c,a,b)=>{let parts=[[Math.min(a,b),Math.max(a,b)]];
    for(const d of F.doors){if(d.o!==o)continue;const dc=o==='h'?d.y:d.x,da=o==='h'?d.x:d.y;if(Math.abs(dc-c)>.01)continue;
     const p0=Math.min(da,da+d.w),p1=Math.max(da,da+d.w);parts=parts.flatMap(([u,v])=>p1<=u||p0>=v?[[u,v]]:[[u,p0],[p1,v]].filter(q=>q[1]-q[0]>.05))}
    return parts};
-  const add=(o,c,a,b,m,z0)=>{for(const [u,v] of cut(o,c,a,b)){if(o==='h')box(u,c-t/2,v,c+t/2,z0,z+h,m,g);else box(c-t/2,u,c+t/2,v,z0,z+h,m,g)}};
+  const add=(o,c,a,b,m,z0)=>{if(noPeri&&(o==='h'?(c===0||c===50):(c===0||c===35||(c===9&&z>10))))return;for(const [u,v] of cut(o,c,a,b)){if(o==='h')box(u,c-t/2,v,c+t/2,z0,z+h,m,g);else box(c-t/2,u,c+t/2,v,z0,z+h,m,g)}};
   for(const m of F.rooms){if(m.open)continue;const z0=m.z0??z;
    add('h',m.y,m.x,m.x+m.w,'wall',z0);add('h',m.y+m.d,m.x,m.x+m.w,'wall',z0);add('v',m.x,m.y,m.y+m.d,'wall',z0);add('v',m.x+m.w,m.y,m.y+m.d,'wall',z0)}
-  for(const p of F.peri)add(p[0],p[1],p[2],p[3],p[4]||'wall',p[5]??z);
+  if(!noPeri)for(const p of F.peri)add(p[0],p[1],p[2],p[3],p[4]||'wall',p[5]??z);
  }
  function stair3d(x0,y0,x1,y1,za,zb,g){
   const ix0=x0+.5,ix1=x1-.4,iy0=y0+.4,iy1=y1-.4,fw=(ix1-ix0-.4)/2,ld=fw+.3,h=(zb-za)/2,n=Math.max(6,Math.round(h/.58)),st=iy0+1.8,len=(iy1-ld)-st,t=len/n;
@@ -570,42 +604,41 @@ else{
   box(ix0,iy1-ld,ix1,iy1,za+h-.6,za+h,'step',g);box(ix0,iy0,ix1,st,za-.4,za,'step',g)}
  const SR={b:[-7,0],g:[0,17],f:[17,28.6]};
  for(const id of['b','g','f']){
-  const F=FL[id],z=F.z,common=new T.Group(),full=new T.Group(),cutg=new T.Group();
+  const F=FL[id],z=F.z,common=new T.Group(),full=new T.Group(),cutg=new T.Group(),inner=new T.Group();
   for(const f of F.foot)box(f[0],f[1],f[2],f[3],z-.5,z,'slab',common);
   for(const m of F.rooms){if(m.ext||m.k==='stair')continue;const e=box(m.x+.05,m.y+.05,m.x+m.w-.05,m.y+m.d-.05,z,z+(m.bath?.08:.04),'t_'+m.k,common);e.castShadow=false}
   for(const i of F.items){
-   if(i.m==='bed'){box(i.x,i.y,i.x+i.w,i.y+i.d,z,z+1.6,'bed',common);box(i.x,i.y,i.x+.35,i.y+i.d,z,z+3.4,'wood',common);continue}
+   if(['bed','tread','bike','rack','shelf','plinth','sofa'].includes(i.m))continue;
    box(i.x,i.y,i.x+i.w,i.y+i.d,z,z+i.h,i.m,common)}
   STAIRS.forEach(s=>stair3d(...s,SR[id][0],SR[id][1],common));
   for(const c of cols(id)){if(id==='g'&&c[1]===0)continue;box(c[0],c[1],c[2],c[3],z,z+F.h,'col',common)}
-  wallsFrom(F,z,4.2,cutg);
-  layers[id]={common,full,cutg};scene.add(common,full,cutg);
+  wallsFrom(F,z,4.2,cutg);wallsFrom(F,z,F.h-.5,inner,true);inner.visible=false;
+  layers[id]={common,full,cutg,inner};scene.add(common,full,cutg,inner);
  }
- /* grand stair, gym hall floor, tyres */
+ /* grand stair, gym hall floor */
  {const g=layers.g.common;
   box(27,0,35,6,-.5,0,'stone',g);
   for(let i=0;i<12;i++){const y=6+i*11/12;box(27.6,y,34.4,y+11/12,-7.5,-(i+1)*7/12,'stone',g)}
   box(27.6,17,34.4,20,-7.5,-7,'stone',g);
   box(27.5,6,27.6,17,-7,3.5,'glass',g);box(34.4,6,34.5,17,-7,3.5,'glass',g);
-  const tyre=(x,y,z,flat)=>{const t=new T.Mesh(new T.TorusGeometry(1.05,.42,10,26),M.tyre);const rim=new T.Mesh(new T.CylinderGeometry(.66,.66,.5,20),M.rim);
-   if(flat){t.rotation.x=Math.PI/2}else{t.rotation.y=Math.PI/2;rim.rotation.z=Math.PI/2}t.position.set(x-17.5,z,-y);rim.position.copy(t.position);t.castShadow=true;g.add(t);if(!flat)g.add(rim)};
-  for(const [x,y] of[[12,10],[12,15],[18.5,11],[18.5,16],[12,30.5],[18.5,24],[18.5,29.5],[22,31.5]]){const n=2+Math.floor(Math.random()*3);for(let k=0;k<n;k++)tyre(x,y,4.45+k*.85,true)}
-  for(let k=0;k<9;k++){tyre(26,9+k*2.9,6.2,false);tyre(26,9+k*2.9,8.9,false)}
-  for(let k=0;k<4;k++)tyre(16,8.5+k*2.4,6,false);
   box(10,6.8,13.5,7.05,5.2,11.5,SIGN.promo,g);
  }
  /* basement: exposed walls + high windows */
  {const g=layers.b.full;
-  box(9,6,35,6.75,-7.5,4,'stone',g);box(9,6,9.75,50,-7.5,4,'stone',g);box(9,49.25,35,50,-7.5,4,'stone',g);box(34.25,6,35,50,-7.5,4,'stone',g);
-  for(const [a,b] of[[6.8,11],[13,21.5],[28.5,34.5],[37,48.5]]){box(8.85,a,9,b,.6,3.4,'glass2',g);box(8.6,a-.2,9,b+.2,.4,.6,'slab',g)}
-  for(const [a,b] of[[19,24],[28,33]]){box(a,50,b,50.15,.6,3.4,'glass2',g);box(a-.2,50,b+.2,50.4,.4,.6,'slab',g)}
+  box(9,6,35,6.75,-7.5,4,'concrete',g);box(34.25,6,35,50,-7.5,4,'concrete',g);
+  box(9,6,9.75,50,-7.5,.6,'concrete',g);box(9,6,9.75,50,3.4,4,'concrete',g);
+  for(const [a,b] of[[6,6.8],[11,13],[21.5,28.5],[34.5,37],[48.5,50]])box(9,a,9.75,b,.6,3.4,'concrete',g);
+  for(const [a,b] of[[6.8,11],[13,21.5],[28.5,34.5],[37,48.5]]){box(9.3,a,9.4,b,.6,3.4,'glass',g);box(8.6,a-.2,9,b+.2,.4,.6,'slab',g)}
+  box(9,49.25,35,50,-7.5,.6,'concrete',g);box(9,49.25,35,50,3.4,4,'concrete',g);
+  for(const [a,b] of[[9,19],[24,28],[33,35]])box(a,49.25,b,50,.6,3.4,'concrete',g);
+  for(const [a,b] of[[19,24],[28,33]]){box(a,49.6,b,49.7,.6,3.4,'glass',g);box(a-.2,50,b+.2,50.4,.4,.6,'slab',g)}
  }
  /* ground shell */
  {const g=layers.g.full;
   box(34.25,0,35,50,0,17,'plaster',g);
   for(let i=0;i<7;i++){const y=i*5.5/7;box(9,y,27,6,0,(i+1)*4/7,'step',g)}
   box(0,0,1.1,1.5,0,17,'clad',g);box(0,15.5,1.1,17,0,17,'clad',g);box(9,0,9.9,1.5,0,17,'clad',g);box(21.6,0,22.4,1.5,0,17,'clad',g);
-  box(0,-.4,27,.6,14,17,'clad',g);box(9.9,-.6,26.6,-.4,14.3,16.8,SIGN.tyres,g);box(1.6,-.6,8.4,-.4,14.3,16.8,SIGN.stay,g);box(0,1.5,.6,15.5,0,17,'plaster',g);box(0,17,.6,50,0,31.6,'plaster',g);box(0,49.4,9,50,0,6,'bwall',g);for(const y of[20,26,32,38,44])box(.6,y-.6,.75,y+.6,9.5,10.7,'glow',g);
+  box(0,-.4,27,.6,14,17,'clad',g);box(9.9,-.6,26.6,-.4,14.3,16.8,SIGN.shop,g);box(1.6,-.6,8.4,-.4,14.3,16.8,SIGN.stay,g);box(0,1.5,.6,15.5,0,17,'plaster',g);box(0,17,.6,50,0,31.6,'plaster',g);box(0,49.4,9,50,0,6,'bwall',g);for(const y of[20,26,32,38,44])box(.6,y-.6,.75,y+.6,9.5,10.7,'glow',g);
   for(const y of[3,8,13])box(2,y,7,y+.35,16.25,16.4,'glow',g);
   for(let y=1.8;y<9.6;y+=.5)box(1.15,y,1.45,y+.3,.3,7.4,'wood',g);
   box(9.75,6,27,6.25,4,15.2,'glass',g);for(let k=0;k<=4;k++){const xm=9.75+k*17.25/4;box(xm-.12,5.9,xm+.12,6.35,4,15.2,'mullion',g)}
@@ -627,17 +660,110 @@ else{
  }
  /* first floor shell */
  {const g=layers.f.full;
-  box(34.25,0,35,50,17,28,'plaster',g);box(0,0,35,.75,17,28,'plaster',g);box(0,0,.75,17,17,28,'plaster',g);box(9,49.25,35,50,17,28,'plaster',g);
+  box(34.25,0,35,50,17,28,'plaster',g);box(0,0,35,.75,17,19.5,'plaster',g);box(0,0,35,.75,26,28,'plaster',g);for(const [a,b] of[[0,2],[10,13.5],[21.5,25],[33,35]])box(a,0,b,.75,19.5,26,'plaster',g);for(const [a,b] of[[2,10],[13.5,21.5],[25,33]]){box(a+.05,.9,a+1.3,1.15,19.3,27.2,'curtain',g);box(b-1.3,.9,b-.05,1.15,19.3,27.2,'curtain',g)}box(0,0,.75,17,17,28,'plaster',g);box(9,49.25,35,50,17,28,'plaster',g);
   box(0,16.85,9,17,17,28,'glass',g);box(9,17,9.75,32,17,28,'plaster',g);box(9,32,9.2,35,17,28,'glass',g);box(9,35,9.75,50,17,28,'plaster',g);
   box(0,-.5,35,0,16.6,17.2,'terra',g);
   const frame=(o,a,b,z0,z1,face,dir)=>{const d=1.4*dir,t=.6;
-   if(o==='h'){box(a,face,b,face,z0,z1,'glass2',g);box(a-t,face+d,b+t,face,z1,z1+t,'terra',g);box(a-t,face+d,b+t,face,z0-t,z0,'terra',g);box(a-t,face+d,a,face,z0-t,z1+t,'terra',g);box(b,face+d,b+t,face,z0-t,z1+t,'terra',g);
+   if(o==='h'){box(a,face,b,face,z0,z1,'glass',g);box(a-t,face+d,b+t,face,z1,z1+t,'terra',g);box(a-t,face+d,b+t,face,z0-t,z0,'terra',g);box(a-t,face+d,a,face,z0-t,z1+t,'terra',g);box(b,face+d,b+t,face,z0-t,z1+t,'terra',g);
     for(let k=1;k<5;k++){const xf=a+k*(b-a)/5;box(xf-.08,face+d*.85,xf+.08,face+d*.7,z0,z1,'wood',g)}}
    else{box(face,a,face,b,z0,z1,'glass2',g);box(face+d,a-t,face,b+t,z1,z1+t,'terra',g);box(face+d,a-t,face,b+t,z0-t,z0,'terra',g);box(face+d,a-t,face,a,z0-t,z1+t,'terra',g);box(face+d,b,face,b+t,z0-t,z1+t,'terra',g)}};
   frame('h',2,10,19.5,26,-.1,-1);frame('h',13.5,21.5,19.5,26,-.1,-1);frame('h',25,33,19.5,26,-.1,-1);
   frame('v',19,30,19.5,26,8.9,-1);box(8.85,38,9,48,19.5,26,'glass2',g);
   box(19,50,24,50.12,19.5,26,'glass2',g);box(28,50,33,50.12,19.5,26,'glass2',g);
  }
+ /* interiors */
+  const cyl=(x,y,z,r,h,ax,m,g,seg=20,r2)=>{const c=new T.Mesh(new T.CylinderGeometry(r2??r,r,h,seg),typeof m==='string'?M[m]:m);if(ax==='x')c.rotation.z=Math.PI/2;else if(ax==='y')c.rotation.x=Math.PI/2;c.position.set(x-17.5,z,-y);c.castShadow=c.receiveShadow=true;g.add(c);return c};
+ const sph=(x,y,z,r,m,g)=>{const c=new T.Mesh(new T.SphereGeometry(r,16,12),M[m]);c.position.set(x-17.5,z,-y);c.castShadow=true;g.add(c);return c};
+ /* gym */
+ {const g=layers.b.common,Z=-7,b=(x0,y0,x1,y1,z0,z1,m)=>box(x0,y0,x1,y1,Z+z0,Z+z1,m,g);
+  const tread=(x,y)=>{b(x,y,x+5.8,y+2.4,0,.6,'machine');b(x+.5,y+.35,x+5.5,y+2.05,.6,.66,'rubber');b(x+5.3,y+.1,x+5.8,y+2.3,.6,.75,'machine');
+   b(x+.25,y+.15,x+.5,y+.4,.6,4.3,'machine');b(x+.25,y+2,x+.5,y+2.25,.6,4.3,'machine');b(x+.1,y+.1,x+1,y+2.3,4.2,4.9,'machine');b(x+.98,y+.55,x+1.03,y+1.85,4.3,4.85,'screen');
+   b(x+.4,y+.05,x+2.4,y+.2,3.7,3.85,'chrome');b(x+.4,y+2.2,x+2.4,y+2.35,3.7,3.85,'chrome')};
+  const bike=(x,y)=>{b(x,y+.3,x+3.6,y+1.5,0,.25,'machine');cyl(x+.9,y+.9,Z+1.4,1,.45,'y','machine',g,28);b(x+.7,y+.75,x+1.1,y+1.05,.25,3.4,'machine');
+   b(x+1,y+.78,x+2.6,y+1.02,1.2,1.5,'machine');b(x+2.4,y+.75,x+2.7,y+1.05,.25,2.6,'machine');b(x+2.15,y+.55,x+3.15,y+1.25,2.6,2.85,'pad');
+   b(x+.45,y+.2,x+.75,y+1.6,3.4,3.55,'chrome');b(x+.6,y+.6,x+.9,y+1.2,3.6,4.1,'screen')};
+  for(let i=0;i<5;i++)tread(10.6,7.2+i*3.2);
+  for(let i=0;i<4;i++)bike(12,23.6+i*2.6);
+  b(9.76,6.75,9.86,35,-.1,.35,'gymOr');
+  b(17.2,6.76,27,6.86,.4,8.6,'mirror');
+  /* dumbbell rack */
+  b(18,7.2,26.6,8.8,0,.15,'rack');for(const xx of[18,22.2,26.4])b(xx,7.2,xx+.2,8.8,0,2.5,'rack');
+  b(18,7.25,26.6,8,1.2,1.3,'rack');b(18,8,26.6,8.75,2.2,2.3,'rack');
+  for(let t=0;t<2;t++)for(let i=0;i<12;i++){const x=18.45+i*.68,y0=t?8.05:7.3,zz=Z+(t?2.5:1.5),r=.14+i*.009;
+   cyl(x,y0+.12,zz,r,.2,'y','plate',g,6);cyl(x,y0+.58,zz,r,.2,'y','plate',g,6);cyl(x,y0+.35,zz,.045,.3,'y','chrome',g,8)}
+  /* power racks */
+  const rack=(x,y)=>{b(x-.4,y-.4,x+5.2,y+5.2,0,.1,'rubber');b(x+1.2,y-.4,x+3.6,y+5.2,.1,.13,'oak');
+   for(const [px,py] of[[0,0],[4.5,0],[0,4.5],[4.5,4.5]])b(x+px,y+py,x+px+.3,y+py+.3,.1,7.6,'rack');
+   b(x,y,x+4.8,y+.3,7.3,7.6,'rack');b(x,y+4.5,x+4.8,y+4.8,7.3,7.6,'rack');b(x,y,x+.3,y+4.8,7.3,7.6,'rack');b(x+4.5,y,x+4.8,y+4.8,7.3,7.6,'rack');
+   b(x,y+1.2,x+.3,y+3.6,2.2,2.35,'chrome');b(x+4.5,y+1.2,x+4.8,y+3.6,2.2,2.35,'chrome');
+   cyl(x+2.4,y+.5,Z+4.7,.09,7.2,'x','chrome',g,10);for(const sd of[-1,1])for(let k=0;k<2;k++)cyl(x+2.4+sd*(2.75+k*.22),y+.5,Z+4.7,.92-k*.2,.2,'x','plate',g,24);
+   for(let k=0;k<3;k++)cyl(x+.15,y+4.95,Z+.95,.9-k*.15,.18,'y','plate',g,24)};
+  rack(18.2,10.6);rack(18.2,17);
+  const bench=(x,y)=>{b(x+.2,y,x+.8,y+.3,0,1.4,'rack');b(x+.2,y+3.7,x+.8,y+4,0,1.4,'rack');b(x+.4,y,x+.6,y+4,1,1.4,'rack');b(x,y,x+1,y+4,1.4,1.75,'pad')};
+  bench(24.6,11);bench(24.6,17);
+  for(const [dx,dy] of[[25.6,12],[25.6,13.6]]){cyl(dx,dy,Z+.2,.2,.24,'x','plate',g,6)}
+  /* cable crossover */
+  for(const tx of[18.2,24.8]){b(tx,23.5,tx+1.5,25,0,8,'rack');b(tx+.25,23.45,tx+1.25,23.5,.8,6.2,'plate');b(tx+.6,23.3,tx+.9,23.45,.8,7,'chrome')}
+  b(18.2,23.9,26.3,24.6,7.7,8.2,'rack');
+  /* functional turf */
+  b(21.9,30.2,22.1,37.8,.05,.07,'line');
+  b(18,31,19.8,32.5,0,2,'oak');b(18.2,33.2,19.6,34.4,0,1.5,'oak');b(18.3,35,19.5,36,0,1,'oak');
+  for(let i=0;i<7;i++){const kx=20.2+i*.85,kr=.25+i*.025;sph(kx,37.2,Z+kr,kr,'plate',g);const t=new T.Mesh(new T.TorusGeometry(kr*.7,.05,6,14),M.plate);t.position.set(kx-17.5,Z+kr*2.1,-37.2);g.add(t)}
+  for(let i=0;i<3;i++)sph(24.6+i*.9,32,Z+.45,.45,i%2?'gymOr':'pad',g);
+  b(17.4,37.68,26.6,37.78,1,9.6,SIGN.gymwall);
+  b(34.1,21,34.24,25.5,3,7.5,SIGN.gymh);
+ }
+ /* showroom */
+ {const g=layers.g.common,Z=4,b=(x0,y0,x1,y1,z0,z1,m)=>box(x0,y0,x1,y1,Z+z0,Z+z1,m,g);const P=['prod1','prod2','prod3','prod4','prod5'];let pi=0;
+  for(const [a,bb] of[[8,19.6],[20.4,34.5]]){b(26.1,a,27,bb,0,.6,'lacq');b(26.1,a,27,bb,8.6,8.8,'lacq');b(26.9,a,26.97,bb,.6,8.6,'nicheG');
+   for(const zz of[2.6,4.6,6.6])b(26.2,a,26.97,bb,zz,zz+.1,'lacq');
+   for(let yy=a;yy<=bb-.1;yy+=2.4)b(26.1,yy,27,yy+.12,.6,8.6,'lacq');
+   for(let yy=a+.4;yy<bb-1;yy+=2.4)for(const zz of[.6,2.7,4.7,6.7]){const m=P[pi++%5],hh=.5+((pi*37)%5)*.12;
+    if(pi%3)b(26.35,yy+.2,26.85,yy+.8,zz,zz+hh,m);else cyl(26.6,yy+1.2,Z+zz+hh/2,.22,hh,'z',m,g);
+    if(pi%2)b(26.4,yy+1.3,26.8,yy+1.9,zz,zz+.4,P[(pi+2)%5])}}
+  b(15.2,34.7,23.6,34.85,0,11.8,'gwall');for(let k=0;k<17;k++)b(15.3+k*.5,34.5,15.55+k*.5,34.7,0,11.8,'oak');
+  b(17.1,34.42,21.9,34.5,4.6,7.3,SIGN.xyg);
+  b(10.2,30.6,15.6,32.6,0,3.4,'oak');b(10,30.4,15.8,32.8,3.4,3.55,'lacq');b(12.6,31.9,13.8,32,3.55,4.4,'prod5');b(12.9,31.95,13.5,32.05,3.55,3.9,'prod5');
+  for(const [x0,y0,x1,y1] of[[11.2,10.5,15.4,14],[18.5,10.5,23,14],[18.5,19.5,23,24]]){
+   b(x0+.2,y0+.2,x1-.2,y1-.2,0,.25,'prod5');b(x0,y0,x1,y1,.25,2.8,'lacq');b(x0-.06,y0-.06,x1+.06,y1+.06,2.8,2.95,'oak');
+   b(x0+.5,y0+.6,x0+1.3,y0+1.4,2.95,3.9,'prod1');cyl(x0+2,y0+1.7,Z+3.35,.32,.8,'z','prod2',g);b(x1-1.4,y1-1.5,x1-.5,y1-.6,2.95,3.45,'prod3');
+   b(x1-1.6,y0+.4,x1-.4,y0+1.4,2.95,3.6,'lacq');b(x1-1.3,y0+.6,x1-.7,y0+1.2,3.6,4.3,'prod4');b(x0+.6,y1-1.2,x0+1.6,y1-.5,2.95,3.25,'prod5');
+   const cx=(x0+x1)/2,cy=(y0+y1)/2;for(const dx of[-1.1,1.1]){cyl(cx+dx,cy,Z+9.6,.55,.6,'z','prod5',g,24,.22);cyl(cx+dx,cy,Z+9.29,.46,.03,'z','shade',g,24);cyl(cx+dx,cy,Z+11.15,.025,2.7,'z','prod5',g,6)}}
+  b(9.8,15.5,11.5,20.5,0,1.4,'sofa');b(9.35,15.5,9.85,20.5,0,2.8,'sofa');b(9.8,15.3,11.5,15.7,0,2,'sofa');b(9.8,20.3,11.5,20.7,0,2,'sofa');
+  cyl(12.7,18,Z+1.2,.8,.1,'z','oak',g,28);cyl(12.7,18,Z+.6,.1,1.2,'z','prod5',g,8);
+  cyl(10.2,8.2,Z+.8,.55,1.6,'z','pot',g,20,.65);sph(10.2,8.2,Z+2.6,1,'plant',g);sph(10.5,8.6,Z+3.4,.7,'leaf1',g);
+  cyl(24.8,32.6,Z+.8,.55,1.6,'z','pot',g,20,.65);sph(24.8,32.6,Z+2.6,1,'plant',g);sph(24.5,32.3,Z+3.4,.7,'leaf1',g);
+ }
+ /* guest rooms */
+ {const g=layers.f.common,Z=17,b=(x0,y0,x1,y1,z0,z1,m)=>box(x0,y0,x1,y1,Z+z0,Z+z1,m,g);
+  for(const i of FL.f.items){if(i.m!=='bed')continue;const {x,y,w,d}=i,f=i.flip;
+   const X=(u0,u1)=>f?[x+w-u1,x+w-u0]:[x+u0,x+u1];
+   const bx=(u0,v0,u1,v1,z0,z1,m)=>{const [a,c]=X(u0,u1);b(a,y+v0,c,y+v1,z0,z1,m)};
+   bx(.2,.1,w,d-.1,0,1,'oak');bx(.35,.25,w-.1,d-.25,1,1.75,'duvet');bx(2.2,.12,w+.02,d-.12,1.5,1.95,'duvet');bx(w-1.6,.08,w+.05,d-.08,1.6,2,'throw');
+   bx(.5,.45,1.6,d/2-.15,1.75,2.3,'duvet');bx(.5,d/2+.15,1.6,d-.45,1.75,2.3,'duvet');bx(.6,1,1.4,d-1,1.7,2.15,'throw');
+   bx(0,-.3,.35,d+.3,0,4.2,'fabric');
+   bx(.4,-1.6,1.8,-.35,0,1.9,'oak');bx(.4,d+.35,1.8,d+1.6,0,1.9,'oak');
+   for(const v of[-1,d+1]){const [a,c]=X(.9,1.3);const lx=(a+c)/2,ly=y+v-(v<0?-.02:.02);cyl(lx,ly,Z+2.2,.07,.6,'z','prod5',g,8);cyl(lx,ly,Z+2.85,.36,.7,'z','shade',g,20,.28)}
+   bx(3,-1.4,w+2,d+1.4,0,.03,'rug')}
+  b(15.4,12,18.2,13.9,0,7.5,'oak');b(16.78,12,16.82,13.95,.3,7.2,'prod5');
+  b(22.4,1.5,23.2,6.5,0,1.6,'oak');b(23.05,2.2,23.2,6,3.2,6,'prod5');b(23.02,2.35,23.05,5.85,3.35,5.85,'screen');
+  b(19.6,1.2,21.6,3.2,0,1.3,'fabric');b(19.6,1.2,21.6,1.6,1.3,3,'fabric');cyl(19.2,4,Z+1,.5,.08,'z','oak',g,20);cyl(19.2,4,Z+.5,.06,1,'z','prod5',g,8);
+ }
+ /* ceilings, strips and ducts, seen only in interior renders */
+ {const gb=layers.b.inner,gg=layers.g.inner,gf=layers.f.inner;
+  box(9.75,6.75,27.5,49.25,3.2,3.5,'ceilD',gb);box(27.5,20,34.25,49.25,3.2,3.5,'ceilD',gb);
+  for(const x of[12,15.4])box(x-.12,7,x+.12,34.5,3.08,3.2,'ledW',gb);for(const x of[20.4,24.4])box(x-.12,7,x+.12,37.5,3.08,3.2,'ledW',gb);box(30.8,21,31.1,29.5,3.08,3.2,'ledW',gb);
+  cyl(22.4,20,2.25,.7,28,'y','metal',gb,20);cyl(13.7,21,2.4,.55,28,'y','metal',gb,20);
+  for(let y=8;y<34;y+=5){box(22.36,y,22.44,y+.1,2.9,3.2,'metal',gb);box(13.66,y,13.74,y+.1,2.9,3.2,'metal',gb)}
+  box(9,6,27,35,16.2,16.5,'ceilW',gg);for(const x of[12,16,20,24])for(const y of[8.5,16.5,27,32.5])box(x-.3,y-.3,x+.3,y+.3,16.14,16.2,'ledW',gg);
+  box(9.3,6.3,26.1,6.6,15.6,16.2,'gwall',gg);
+  box(.75,.75,35,14,27.8,28,'ceilW',gf);box(17.2,6.7,17.8,7.3,27.74,27.8,'ledW',gf);box(15.2,10.7,15.8,11.3,27.74,27.8,'ledW',gf);
+ }
+ if(INT){M.glass.metalness=.1;M.glass.opacity=.18;M.glass.envMap=null;M.glass.needsUpdate=true}
+ if(INT){const k=SHOT[2],add=(x,y,z,i,d,c='#fff2e0')=>{const L=new T.PointLight(c,i,d,2);L.position.set(x-17.5,z,-y);scene.add(L)};
+  if(k==='gym1'||k==='gym2'){for(const [x,y] of[[13,11],[13,27],[22,11],[22,24],[31,25],[22,34]])add(x,y,2.4,1.1,26)}
+  if(k==='shop'){for(const [x,y] of[[13,12],[21,12],[13,27],[21,27]])add(x,y,15,1.2,28)}
+  if(k==='room'){add(17.5,7,26,1,22);add(12.6,1.4,20.2,.5,10,'#ffcf90')}}
  /* roof */
  const roof=new T.Group();scene.add(roof);
  {const g=roof,z=28,pz=28.6,ph=3;
@@ -660,10 +786,10 @@ else{
  const setTags=list=>{tags.forEach(t=>t.el.remove());tags=list.map(([txt,x,y,z])=>{const el=document.createElement('div');el.className='tag';el.textContent=txt;host.appendChild(el);return{el,v:new T.Vector3(x-17.5,z,-y)}})};
  const roomTags=id=>{const F=FL[id];return F.rooms.filter(m=>!m.nolabel&&!m.bath&&!m.small).map(m=>[m.n,m.x+m.w/2,m.y+m.d/2,F.z+(m.k==='stair'?8:5.5)])};
  const VIEWS={
-  ext:{p:[-50,14,52],t:[1,12,-18],tags:[['Stay · lane gateway',4.5,1,11],['Tyre showroom',18,3,10],['Gym entrance',31,0,6]],t1:'Street view.',t2:'One 35′ facade with three fronts: the gateway to the lane and rooms on the left, the tyre showroom in the middle, and the double-height gym entrance on the right.'},
+  ext:{p:[-50,14,52],t:[1,12,-18],tags:[['Stay · lane gateway',4.5,1,11],['XYG showroom',18,3,10],['Gym entrance',31,0,6]],t1:'Street view.',t2:'One 35′ facade with three fronts: the gateway to the lane and rooms on the left, the tyre showroom in the middle, and the double-height gym entrance on the right.'},
   lane:{p:[-13,5.5,18],t:[-13,5,-30],tags:[['Courtyard',4.5,25,9],['Side steps to showroom',9,25,3],['Rear stair to rooms',9,37,8]],t1:'Into the lane.',t2:'Under the first floor, then the open courtyard. Side steps on the right lead up into the showroom, and the rear stair to the rooms is further along.'},
   b:{p:[-34,54,22],t:[4,-6,-25],tags:roomTags('b'),t1:'Basement gym.',t2:'The grand stair from the street lands at reception. Cardio faces the lane windows, strength is in the middle and changing rooms are at the back.'},
-  g:{p:[-34,62,26],t:[4,4,-24],tags:roomTags('g').concat([['Lane',4.5,30,3]]),t1:'Ground floor.',t2:'Showroom with tyre displays, its side steps from the lane, the gym hall at road level, and stock, office and WC at the back.'},
+  g:{p:[-34,62,26],t:[4,4,-24],tags:roomTags('g').concat([['Lane',4.5,30,3]]),t1:'Ground floor.',t2:'XYG showroom with display islands, its side steps from the lane, the gym hall at road level, and stock, office and WC at the back.'},
   f:{p:[-34,66,24],t:[4,17,-25],tags:roomTags('f'),t1:'First floor rooms.',t2:'Six rooms with baths. Room 1 sits over the gateway and Room 4 overlooks the courtyard. Guests arrive by the rear stair.'},
   site:{p:[-120,150,40],t:[0,0,-78],tags:[['Front road',17.5,-18,1],['Building',22,25,33],['Lane',4.5,60,2],['Garden',22,55,3],['Parking · 9 cars',26,100,4],['Rear gate',8,150,7],['Back road',17.5,168,1]],t1:'Whole plot.',t2:'The lane runs through the building to a driveway behind the garden, with nine bays and a gate to the back road.'}
  };
@@ -675,8 +801,9 @@ else{
   order.forEach((id,i)=>{const L=layers[id];
    if(lvl<0||i<lvl){L.full.visible=true;L.common.visible=id!=='b';L.cutg.visible=false}
    else if(i===lvl){L.full.visible=false;L.common.visible=true;L.cutg.visible=true}
-   else{L.full.visible=L.common.visible=L.cutg.visible=false}});
+   else{L.full.visible=L.common.visible=L.cutg.visible=false}L.inner.visible=false});
   roof.visible=lvl<0;
+  if(INT){order.forEach(id=>{const L=layers[id];L.full.visible=L.common.visible=L.inner.visible=true;L.cutg.visible=false});roof.visible=true}
   setTags(V.tags);
   document.getElementById('hintT').textContent=V.t1;document.getElementById('hintS').textContent=' '+V.t2;
   const to={p:new T.Vector3(...V.p),t:new T.Vector3(...V.t)};
@@ -685,8 +812,8 @@ else{
  document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
  cam.position.set(...VIEWS.ext.p);ctl.target.set(...VIEWS.ext.t);
  setView('ext');
- if(SHOT.length){const S={a:[[-46,9,46],[1,13,-18]],b:[[46,9,60],[-3,14.5,-14]],c:[[-13.2,5.2,4],[-12.4,6.5,-34]]}[SHOT[2]];if(S){cam.position.set(...S[0]);ctl.target.set(...S[1])}}
- const size=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=SHOT.length?34:(w<600?55:38);cam.updateProjectionMatrix()};
+ if(SHOT.length){const S={a:[[-46,9,46],[1,13,-18]],b:[[46,9,60],[-3,14.5,-14]],c:[[-13.2,5.2,4],[-12.4,6.5,-34]],gym1:[[7.3,-1.1,-36.6],[3,-3.9,-8]],gym2:[[15.5,-1.9,-21.5],[-3.5,-3.6,-14]],shop:[[-.7,9.8,-7],[3,7.4,-34]],room:[[-5.1,23.2,-13.2],[1.5,19.4,-1.5]]}[SHOT[2]];if(S){cam.position.set(...S[0]);ctl.target.set(...S[1])}}
+ const size=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=INT?62:SHOT.length?34:(w<600?55:38);cam.updateProjectionMatrix()};
  const ro=new ResizeObserver(size);ro.observe(host);size();
  const tmp=new T.Vector3();
  function loop(now){

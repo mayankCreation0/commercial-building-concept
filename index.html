@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial building concept</title>
+<meta name="claude:search" content="Concept design for a small commercial building on a 35 by 150 foot plot with a 9 foot lane passing through a gateway in the facade to the rear: a semi-basement gym, a raised ground floor showroom and five guest rooms above. An interactive 3D model, scaled floor plans with the column grid, a site plan, a building section and design options with their trade-offs. Similar to an architect's concept presentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11161a);--ink:light-dark(#1a1f24,#e8ebee);--mute:light-dark(#5b6670,#9aa6b0);
+--line:light-dark(#d9dee2,#2c353c);--band:#22313b;--acc:#c8553d;--stone:light-dark(#f1eee9,#182026);--paper:light-dark(#fcfbf9,#141a1f);
+--gym:light-dark(#f4d9c4,#4b3426);--turf:light-dark(#d9e8c9,#2c4126);--wet:light-dark(#d3e5f1,#20384a);--circ:light-dark(#ebebe8,#2a3035);
+--retail:light-dark(#f4e8c3,#463d21);--room:light-dark(#e6ddf0,#362f47);--svc:light-dark(#e7e1d7,#39342c);--stair:light-dark(#dadad7,#31373c);
+--lane:light-dark(#e4e1da,#262b2f);--col:light-dark(#1a1f24,#e8ebee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#f3f1ee;padding-bottom:20px!important}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+header p{margin:0;max-width:70ch;color:#cdd5db;font-size:17px}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.08;margin:0 0 10px;font-weight:700}
+h3{font-size:19px;margin:0 0 4px}
+p{max-width:70ch}
+.lede{color:var(--mute);margin:0 0 22px}
+#viewer{position:relative;background:var(--band);height:clamp(400px,64vh,680px);overflow:hidden}
+#viewer canvas{display:block;width:100%;height:100%;touch-action:none}
+#views{position:absolute;left:max(5vw,16px);right:16px;top:14px;display:flex;flex-wrap:wrap;gap:8px;z-index:3}
+#views button,.tabs button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.35);background:rgba(20,30,38,.72);color:#fff;cursor:pointer}
+#views button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+button:focus-visible{outline:3px solid #ffb59f;outline-offset:2px}
+#hint{position:absolute;left:max(5vw,16px);bottom:14px;z-index:3;color:#e6ebee;font-size:14px;background:rgba(20,30,38,.78);padding:8px 12px;border-radius:8px;max-width:calc(100% - 32px)}
+#hint b{color:#fff}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#cdd5db;font-size:16px}
+.tag{position:absolute;z-index:2;transform:translate(-50%,-50%);pointer-events:none;font-size:13px;font-weight:600;color:#1a1f24;background:rgba(255,255,255,.92);padding:2px 8px;border-radius:10px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:2px solid var(--ink)}
+.figs div{padding:16px 16px 18px 0;border-bottom:1px solid var(--line)}
+.figs b{display:block;font-size:clamp(24px,2.5vw,32px);line-height:1.05;font-weight:800}
+.figs span{color:var(--mute);font-size:15px}
+.figs .hi b{color:var(--acc)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tabs button{background:var(--stone);color:var(--ink);border-color:var(--line)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.planrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.planrow{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px}
+.plan svg{display:block;width:100%;height:auto;max-height:80vh}
+.plan svg text{font-family:Archivo,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;border:1px solid var(--line)}
+.note{color:var(--mute);font-size:14px;margin-top:12px}
+.stone{background:var(--stone)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:8px}
+.opt{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px}
+.opt.pick{border:2px solid var(--acc)}
+.opt .k{font-weight:700;color:var(--acc);font-size:15px;margin:0 0 6px}
+.opt ul{margin:10px 0 0;padding-left:20px;color:var(--mute)}
+.opt li{margin-bottom:6px}
+.opt svg{width:100%;max-width:240px;height:auto;display:block;margin:12px 0 4px}
+.bars{margin-top:14px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px;margin-bottom:8px}
+.bar i{display:block;height:14px;border-radius:3px;background:var(--ink)}
+.bar i.a{background:var(--acc)}
+.bar span:last-child{text-align:right;font-weight:600}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px;margin-top:24px}
+.dec p{margin:0;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.ask{margin:0;padding-left:22px}
+ol.ask li{margin-bottom:12px}
+ol.ask b{display:block}
+.sect svg{width:100%;height:auto;display:block}
+.sect svg text{font-family:Archivo,sans-serif}
+.gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.gal figure{margin:0}.gal figure:first-child{grid-column:1/-1}.gal img{width:100%;height:auto;display:block;border-radius:6px}.gal figcaption{color:var(--mute);font-size:14px;margin-top:6px}@media(max-width:700px){.gal{grid-template-columns:minmax(0,1fr)}}
+.disc{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin-top:22px;color:var(--mute);font-size:15px}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>One 35′ facade with a gateway to the back: semi-basement gym, raised showroom and five rooms</h1>
+  <p>The 9′ lane to the rear plot now passes through the building. The first floor and roof span the full 35′ over its front 12′, and the opening is framed in the same cladding as the stair tower, so it reads as a gateway, not a gap. Behind the gateway the lane is open to the sky, giving light to the gym's high windows, the showroom and the rooms.</p>
+ </div>
+</header>
+
+<section id="viewer" aria-label="Interactive 3D model of the building">
+ <div id="views" role="group" aria-label="Choose a view">
+  <button data-v="ext" aria-pressed="true">Street view</button>
+  <button data-v="lane" aria-pressed="false">From the lane</button>
+  <button data-v="b" aria-pressed="false">Basement · gym</button>
+  <button data-v="g" aria-pressed="false">Ground · showroom</button>
+  <button data-v="f" aria-pressed="false">First · rooms</button>
+  <button data-v="site" aria-pressed="false">Whole plot</button>
+ </div>
+ <div id="load">Loading the 3D model…</div>
+ <div id="hint"><b id="hintT">Street view.</b> <span id="hintS">Drag to orbit, scroll or pinch to zoom, right-drag to pan.</span></div>
+</section>
+
+<section class="band" id="renders" style="padding-bottom:0">
+ <div class="wrap">
+  <h2>How it could look when finished</h2>
+  <p class="lede">Renders made from the same 3D model, so every size and position is the design's. The finishes are suggestions: charcoal stone cladding on the gateway, porch and stair tower, terracotta tile frames around the windows, teak louvers and a wooden sliding gate on the lane.</p>
+  <div class="gal">
+   <figure><img src="renders/dusk-street.jpg" alt="Building at dusk from the road, showroom lit, wooden gate to the lane on the left" loading="lazy"><figcaption>Dusk, from across the road. The lane gateway is on the left.</figcaption></figure>
+   <figure><img src="renders/day-street.jpg" alt="Building by day from the road at the front-left corner" loading="lazy"><figcaption>Afternoon, same view.</figcaption></figure>
+   <figure><img src="renders/day-front.jpg" alt="Building by day from the front-right, showing the steps and the gym and rooms entrance" loading="lazy"><figcaption>Afternoon, from the front-right: showroom steps and the road-level gym and rooms entrance.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="figs">
+   <div><b>35′</b><span>continuous frontage, lane runs through</span></div>
+   <div><b>≈3,790 sq ft</b><span>built-up over 3 levels</span></div>
+   <div class="hi"><b>−7′ / +4′</b><span>basement below and above the road</span></div>
+   <div><b>590 sq ft</b><span>showroom sales floor</span></div>
+   <div><b>5 rooms</b><span>each with an attached bath</span></div>
+   <div><b>17 columns</b><span>3 × 5 grid plus 2 at the gateway</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="plans" style="padding-top:8px">
+ <div class="wrap">
+  <h2>Floor plans with the column grid</h2>
+  <p class="lede">Drawn to scale in feet, with the road at the bottom. The black rectangles are 9″ × 18″ RCC columns on grid lines A–C and 1–5. Their final sizes come from the structural engineer.</p>
+  <div class="tabs" role="tablist" aria-label="Floor">
+   <button role="tab" id="t-b" data-f="b" aria-selected="true">Basement — gym</button>
+   <button role="tab" id="t-g" data-f="g" aria-selected="false">Ground — showroom</button>
+   <button role="tab" id="t-f" data-f="f" aria-selected="false">First — rooms</button>
+   <button role="tab" id="t-s" data-f="s" aria-selected="false">Site plan</button>
+  </div>
+  <div class="planrow">
+   <div class="plan" id="planBox" role="tabpanel"></div>
+   <div>
+    <h3 id="schedT"></h3>
+    <p class="note" id="schedS" style="margin:0 0 10px"></p>
+    <div id="sched"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band stone" id="options">
+ <div class="wrap">
+  <h2>The gateway joins the lane to the building and keeps the light</h2>
+  <p class="lede">Bridging only the front 12′ of the lane gives one unbroken street facade. It also keeps the open sky over the rest of the lane, which the gym windows and the middle rooms depend on.</p>
+  <div class="opts">
+   <div class="opt">
+    <p class="k">Open lane</p>
+    <h3>Lane separate from the building</h3>
+    <ul><li>Reads as a gap beside a 26′ building</li><li>4 rooms</li><li>Most daylight</li></ul>
+   </div>
+   <div class="opt pick">
+    <p class="k">Gateway · drawn above</p>
+    <h3>Front 12′ bridged, rest open to the sky</h3>
+    <ul><li>One 35′ facade, with the lane entered through a clad portal and a wooden sliding gate</li><li>5 rooms; the two front rooms span the lane</li><li>About 15′ of headroom under the bridge, enough for cars and small delivery vans</li></ul>
+   </div>
+   <div class="opt">
+    <p class="k">Full bridge</p>
+    <h3>First floor covers the whole lane</h3>
+    <ul><li>6 rooms and the most area</li><li>The lane becomes a 50′ tunnel and the gym windows lose daylight</li><li>Needs a light court in the middle of the first floor</li></ul>
+   </div>
+  </div>
+  <div class="bars" aria-label="Built-up area by scheme">
+   <div class="bar"><span>No lane</span><i style="width:100%"></i><span>5,250</span></div>
+   <div class="bar"><span>Full bridge</span><i style="width:78.7%"></i><span>4,134</span></div>
+   <div class="bar"><span>Gateway</span><i class="a" style="width:72.2%"></i><span>3,792</span></div>
+   <div class="bar"><span>Open lane</span><i style="width:70.2%"></i><span>3,684</span></div>
+  </div>
+  <p class="note">Built-up area in sq ft across all three levels.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>How the levels work</h2>
+  <p class="lede">Lifting the ground floor 4′ is what lets the gym have windows. The cost is seven steps up to the showroom.</p>
+  <div class="two">
+   <div class="sect" id="section"></div>
+   <div class="dec" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+    <div><h3>Gym and rooms entrance at road level</h3><p>A door in the stair tower on the right opens straight off the road at ±0. From the entry landing, one flight goes down 7′ to the gym and two flights go up to the rooms. The lift stops at every level, so guests with luggage never use the steps.</p></div>
+    <div><h3>The showroom is entered up seven steps under a covered porch</h3><p>The first floor projects 6′ over the steps, so the entrance is sheltered and the shop window starts at eye level from the road. A 4′ rise is too much for a ramp on this frontage. If step-free access matters, add a platform lift beside the steps.</p></div>
+    <div><h3>Gym windows sit just above the lane</h3><p>A 3′ band of glass runs along the lane and the rear yard, from 6″ to 3′6″ above the ground. That gives the gym daylight and cross-ventilation without anyone outside seeing in at eye level.</p></div>
+    <div><h3>The basement should project 4′ above ground at most</h3><p>Many Indian bylaws count a basement as a full storey once it rises more than about 1.2 m (4′) above the ground. Then it counts towards height and FAR. That is why I kept it 7′ deep rather than 6′.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band stone">
+ <div class="wrap two">
+  <div>
+   <h2>Structure</h2>
+   <div class="dec" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+    <div><h3>3 × 5 column grid, plus two at the gateway</h3><p>Two more columns on the left boundary, at the road and 12′ back, carry the first floor over the lane. Lines A, B and C run at 0′, 14′ and 26′ across the main building. Lines 1–5 run at 0′, 12′, 24′, 38′ and 50′ along its depth. Each grid line sits on a room partition, so most columns hide inside walls. Two stand free in the showroom and can be clad as display columns.</p></div>
+    <div><h3>Spans of 14′ or less</h3><p>Ordinary 9″ × 18″ beams carry these spans. Columns of 9″ × 18″ suit basement + G + 1. If you plan a second floor later, design for it now: the columns become about 12″ × 18″ and the footings grow.</p></div>
+    <div><h3>RCC retaining walls with waterproofing outside</h3><p>The basement walls along the lane, the neighbour and the rear are 9″ RCC with box-type waterproofing. If the soil test finds a high water table, use a raft foundation.</p></div>
+   </div>
+  </div>
+  <div>
+   <h2>To confirm before an architect draws it up</h2>
+   <ol class="ask">
+    <li><b>Local bylaws</b>Setbacks, ground coverage, FAR, basement height above ground and parking norms. A required front setback would move the porch columns back.</li>
+    <li><b>Which way the plot faces</b>The map link didn't open from my side, so the lane is on the left only as a placeholder. If the right side gets more sun, mirror the plan.</li>
+    <li><b>Soil test and water table</b>These decide how deep the basement can go and what foundation it needs.</li>
+    <li><b>Lane headroom</b>About 15′ under the bridge suits cars and small vans. Tell me if trucks need to reach the back.</li>
+    <li><b>What the showroom sells</b>This sets the shelving, the lighting and whether 590 sq ft is enough.</li>
+   </ol>
+  </div>
+ </div>
+ <div class="wrap"><p class="disc">This is a concept for planning and discussion. It is not a construction or approval drawing. The structure, stairs, fire exits and services need a licensed architect and a structural engineer.</p></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+/* ---------- building data (feet; x across 0–35 from the left boundary, y depth 0–50 from the road) ---------- */
+const r=(n,x,y,w,d,k,o={})=>({n,x,y,w,d,k,...o});
+const D=(o,x,y,w,s,sl)=>({o,x,y,w,s,sl});
+const it=(x,y,w,d,h,m)=>({x,y,w,d,h,m});
+const FL={
+ b:{name:'Basement',use:'Unisex gym',z:-7,h:11,foot:[[9,6,35,50],[27,0,35,6]],
+  rooms:[r('Lift',27,0,5,5,'stair',{small:1}),r('Pit',32,0,3,5,'svc',{small:1,nolabel:1}),r('Main stair',27,5,8,18,'stair'),
+   r('Reception & lockers',17,6,10,10,'gym',{open:1}),r('Cardio zone',9,6,8,24,'gym',{open:1}),r('Strength zone',17,16,10,14,'gym',{open:1}),
+   r('Functional & stretch',9,30,18,8,'turf',{open:1}),r('AHU & electrical',27,23,8,11,'svc'),
+   r("Men's changing",9,38,9,12,'wet'),r("Women's changing",18,38,9,12,'wet'),r('Rear stair',27,34,8,16,'stair')],
+  doors:[D('h',28,5,3,1,1),D('v',27,6.5,3,-1),D('h',11,38,3,1),D('h',21,38,3,1),D('v',27,30.5,2.5,1),D('v',27,34.5,3,-1)],
+  peri:[['h',6,9,27],['v',9,6,50],['h',50,9,35],['v',35,0,50],['h',0,27,35],['v',27,0,6]],
+  items:[]},
+ g:{name:'Ground floor',use:'Showroom',z:4,h:13,foot:[[9,6,35,50],[27,0,35,6]],
+  rooms:[r('Lift',27,0,5,5,'stair',{small:1}),r('Entry',32,0,3,5,'circ',{small:1}),r('Main stair',27,5,8,18,'stair'),
+   r('Entry steps ±0 to +4′',9,0,18,6,'circ',{open:1,small:1,ext:1}),
+   r('Showroom',9,6,18,28,'retail',{open:1}),r('Cash & trial',27,23,8,11,'retail'),
+   r('Stock room',9,34,11,16,'svc'),r('Office',20,34,7,8,'svc',{small:1}),r('Staff WC',20,42,7,8,'wet',{small:1}),r('Rear stair',27,34,8,16,'stair')],
+  doors:[D('h',32.2,0,2.6,1),D('h',28,5,3,1,1),D('h',14,6,3,1),D('h',20,6,-3,1),D('h',12,34,3,1),D('h',21,34,3,1),D('h',21,42,2.5,1),
+   D('v',27,26,3,1),D('h',29,34,3,-1),D('h',29,50,3,1),D('v',9,44,3,1)],
+  peri:[['h',6,9,27,'glass'],['v',9,6,34,'glass'],['v',9,34,50],['h',50,9,35],['v',35,0,50],['h',0,27,35],['v',27,0,6]],
+  items:[]},
+ f:{name:'First floor',use:'Guest rooms',z:17,h:11,foot:[[0,0,35,12],[9,12,35,50]],
+  rooms:[r('Lift',27,0,5,5,'stair',{small:1}),r('Duct',32,0,3,5,'svc',{small:1,nolabel:1}),r('Main stair',27,5,8,18,'stair'),
+   r('Room 1',0,0,11.5,12,'room'),r('Room 2',11.5,0,11.5,12,'room'),r('Corridor',9,12,14,3,'circ',{open:1,nolabel:1}),
+   r('Room 3',9,15,14,11,'room'),r('Room 4',9,26,14,12,'room'),r('Room 5',9,38,18,12,'room'),
+   r('Corridor',23,0,4,38,'circ',{open:1}),r('Linen & pantry',27,23,8,11,'svc'),r('Rear stair',27,34,8,16,'stair'),
+   r('Bath',0,6,5,6,'wet',{small:1,bath:1}),r('Bath',17.5,6,5.5,6,'wet',{small:1,bath:1}),r('Bath',17.5,20,5.5,6,'wet',{small:1,bath:1}),
+   r('Bath',17.5,32,5.5,6,'wet',{small:1,bath:1}),r('Bath',17.5,38,5.5,6,'wet',{small:1,bath:1})],
+  doors:[D('h',28,5,3,1,1),D('v',27,5.5,3,-1),D('h',9.1,12,2.3,-1),D('v',5,7,2.5,1),D('h',13,12,2.8,-1),D('h',18.5,6,2.5,-1),
+   D('v',23,16,3,-1),D('h',18.5,20,2.5,-1),D('v',23,27,3,-1),D('h',18.5,32,2.5,-1),D('h',23.5,38,3,1),D('h',18.5,44,2.5,1),D('v',27,25,3,1),D('v',27,34.5,3,-1)],
+  peri:[['h',0,0,35],['v',0,0,12],['h',12,0,9],['v',9,12,50],['h',50,9,35],['v',35,0,50]],
+  items:[]}
+};
+{const B=FL.b.items;
+ for(let i=0;i<7;i++)B.push(it(10.2,7.4+i*3.1,6,2.4,1.3,'machine'));
+ B.push(it(18,13,6,1.8,3.5,'wood'),it(17.6,6.6,8.8,.9,6.5,'metal'),
+  it(18,17,4.5,4.5,7.5,'rack'));
+ B.push(it(22.2,17,4.5,4.5,7.5,'rack'),it(18.5,23,1.5,4,1.5,'sofa'),it(25,23,1.5,4,1.5,'sofa'),it(17.6,28.5,9,1.2,3,'rack'),
+  it(10.5,31,7,3.5,.3,'mat'),it(18.5,31,6,3.5,.3,'mat'),it(24.5,35,2,2,2,'wood'),
+  it(10,43,7,1.4,1.5,'wood'),it(9.8,48.8,7.4,.9,6.5,'metal'),it(19,43,7,1.4,1.5,'wood'),it(18.8,48.8,7.4,.9,6.5,'metal'),
+  it(28,25,6,4,5,'metal'),it(28,32.6,6,.6,6,'metal'));}
+{const G=FL.g.items;
+ for(const y of[10,18,26.5])G.push(it(11.5,y,4.8,3,3,'display'),it(17,y,4.6,3,3,'display'));
+ G.push(it(25.4,8,.9,14,7,'shelf'),it(9.9,8,1.4,24,1,'display'),it(28,24,6,1.8,3.5,'wood'),it(28,28.6,3,4.8,7,'wall'),it(31.6,28.6,3,4.8,7,'wall'),
+  it(9.9,35,9.6,1.2,7,'shelf'),it(9.9,48.4,9.6,1.2,7,'shelf'),it(21,37,4,2,2.5,'wood'));}
+{const F=FL.f.items;
+ F.push(it(5.5,.8,6,5.2,1.8,'bed'),it(12,.8,6.5,5.2,1.8,'bed'),it(10,16,6.5,5.5,1.8,'bed'),it(10,28,6.5,6,1.8,'bed'),it(10,42,6.5,6,1.8,'bed'),
+  it(18,26.6,4,1.8,2.5,'wood'),it(19.5,47.6,4,1.8,1.5,'sofa'),it(27.6,23.6,6.8,.8,6,'shelf'));}
+const STAIRS=[[27,5,35,23],[27,34,35,50]];
+const GX=[9,23,35],GY=[0,12,24,38,50];
+const cols=id=>{const out=[];for(const x of GX)for(const y of GY){if(id==='b'&&y===0&&x<27)continue;
+ const x0=x===9?9:x===35?34.25:x-.375,y0=y===0?0:y===50?48.5:y-.75;out.push([x0,y0,x0+.75,y0+1.5])}if(id!=='b')out.push([0,0,.75,1.5],[0,10.5,.75,12]);return out};
+const ft=v=>{const f=Math.floor(v+1e-6),i=Math.round((v-f)*12);return i===12?(f+1)+"′":i?f+"′"+i+"″":f+"′"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 2D plans ---------- */
+const Y=y=>50-y;
+function doorSvg(d){
+ const a=Math.abs(d.w);let H,C,L;
+ if(d.o==='h'){H=[d.x,d.y];C=[d.x+d.w,d.y];L=[d.x,d.y+d.s*a]}else{H=[d.x,d.y];C=[d.x,d.y+d.w];L=[d.x+d.s*a,d.y]}
+ const P=p=>[p[0],Y(p[1])];H=P(H);C=P(C);L=P(L);
+ let s=`<line x1="${H[0]}" y1="${H[1]}" x2="${C[0]}" y2="${C[1]}" stroke="var(--paper)" stroke-width=".5"/>`;
+ if(d.sl)return s+`<line x1="${H[0]}" y1="${H[1]}" x2="${C[0]}" y2="${C[1]}" stroke="var(--ink)" stroke-width=".12" stroke-dasharray=".4 .25"/>`;
+ const ax=L[0]-H[0],ay=L[1]-H[1],bx=C[0]-H[0],by=C[1]-H[1],sw=(ax*by-ay*bx)>0?1:0;
+ return s+`<path d="M${H[0]} ${H[1]}L${L[0]} ${L[1]}A${a} ${a} 0 0 ${sw} ${C[0]} ${C[1]}" fill="none" stroke="var(--ink)" stroke-width=".12"/>`;
+}
+function stairSvg(x0,y0,x1,y1,label){
+ let s='';const fw=(x1-x0-1)/2,top=y0+2,land=y1-fw-.5;
+ for(let y=top;y<land;y+=.9)s+=`<line x1="${x0+.4}" x2="${x1-.4}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--mute)" stroke-width=".07"/>`;
+ s+=`<line x1="${(x0+x1)/2}" x2="${(x0+x1)/2}" y1="${Y(top)}" y2="${Y(land)}" stroke="var(--mute)" stroke-width=".25"/>`;
+ const cx=x0+.4+fw/2;
+ s+=`<path d="M${cx} ${Y(top+.5)}L${cx} ${Y(land-1)}M${cx-.6} ${Y(land-1.9)}L${cx} ${Y(land-1)}L${cx+.6} ${Y(land-1.9)}" fill="none" stroke="var(--ink)" stroke-width=".14"/>`;
+ s+=`<text x="${(x0+x1)/2}" y="${Y(y1)+1.4}" font-size=".72" font-weight="600" text-anchor="middle" fill="var(--ink)">${label}</text>`;
+ return s;
+}
+function planSvg(id){
+ const F=FL[id];let s=`<svg viewBox="-6.5 -7 48 66" role="img" aria-label="${esc(F.name)} plan">`;
+ s+=`<rect x="0" y="0" width="9" height="50" fill="var(--lane)"/>`;
+ for(let y=1;y<50;y+=2.5)s+=`<line x1="0" x2="9" y1="${y}" y2="${y+2}" stroke="var(--line)" stroke-width=".12"/>`;
+ s+=`<text x="4.5" y="31" font-size="1.1" font-weight="600" text-anchor="middle" fill="var(--mute)" transform="rotate(-90 4.5 31)">9′ lane to rear plot · ±0${id==='f'?' · open to sky':''}</text>`;
+ for(const m of F.rooms)s+=`<rect x="${m.x}" y="${Y(m.y+m.d)}" width="${m.w}" height="${m.d}" fill="var(--${m.k})" stroke="var(--ink)" stroke-width="${m.open?.1:.3}" ${m.open?'stroke-dasharray=".5 .4" stroke-opacity=".5"':''}/>`;
+ if(id==='g')for(let i=1;i<7;i++){const y=i*5.5/7;s+=`<line x1="9" x2="27" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--mute)" stroke-width=".08"/>`}
+ for(const i of F.items)s+=`<rect x="${i.x}" y="${Y(i.y+i.d)}" width="${i.w}" height="${i.d}" rx=".15" fill="var(--paper)" fill-opacity=".75" stroke="var(--mute)" stroke-width=".08"/>`;
+ const lab={b:['Down from street ±0','Up to rear yard'],g:['Street entry ±0 · up & down','Up from gym'],f:['Up to roof','Down to yard']}[id];
+ STAIRS.forEach((t,i)=>s+=stairSvg(...t,lab[i]));
+ for(const p of F.peri)if(p[4]==='glass'){s+=p[0]==='h'?`<line x1="${p[2]}" x2="${p[3]}" y1="${Y(p[1])}" y2="${Y(p[1])}" stroke="#4c86b0" stroke-width=".55"/>`:`<line x1="${p[1]}" x2="${p[1]}" y1="${Y(p[2])}" y2="${Y(p[3])}" stroke="#4c86b0" stroke-width=".55"/>`}
+ const win={b:[['v',9,6.8,11],['v',9,13,23],['v',9,25,37],['v',9,39,48.5],['h',50,11,17],['h',50,20,26]],g:[['h',50,21,26]],f:[['v',9,16,24],['v',9,28,36],['v',9,40,47],['h',0,2,10],['h',0,13,21],['h',0,23.5,26.5],['h',50,11,17]]}[id];
+ if(id==='g'||id==='b')s+=`<rect x="0" y="${Y(12)}" width="9" height="12" fill="none" stroke="var(--acc)" stroke-width=".15" stroke-dasharray=".6 .4"/><text x="4.5" y="${Y(6)}" font-size=".7" font-weight="600" text-anchor="middle" fill="var(--acc)">Covered</text><text x="4.5" y="${Y(6)+.9}" font-size=".7" text-anchor="middle" fill="var(--acc)">gateway</text>`;
+ for(const w of win)s+=w[0]==='h'?`<line x1="${w[2]}" x2="${w[3]}" y1="${Y(w[1])}" y2="${Y(w[1])}" stroke="#4c86b0" stroke-width=".55"/>`:`<line x1="${w[1]}" x2="${w[1]}" y1="${Y(w[2])}" y2="${Y(w[3])}" stroke="#4c86b0" stroke-width=".55"/>`;
+ for(const f of F.foot)s+=`<rect x="${f[0]}" y="${Y(f[3])}" width="${f[2]-f[0]}" height="${f[3]-f[1]}" fill="none" stroke="var(--ink)" stroke-width=".7"/>`;
+ for(const d of F.doors)s+=doorSvg(d);
+ for(const c of cols(id))s+=`<rect x="${c[0]}" y="${Y(c[3])}" width=".75" height="1.5" fill="var(--col)"/>`;
+ for(const m of F.rooms){if(m.nolabel||m.k==='stair'&&m.n!=='Lift')continue;const cx=m.x+m.w/2,cy=Y(m.y+m.d/2);
+  const fs=m.small?.72:1.05;
+  s+=`<text x="${cx}" y="${cy-(m.small?0:.2)}" font-size="${fs}" font-weight="600" text-anchor="middle" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width=".35">${esc(m.n)}</text>`;
+  if(!m.small)s+=`<text x="${cx}" y="${cy+1.05}" font-size=".8" text-anchor="middle" fill="var(--mute)" paint-order="stroke" stroke="var(--paper)" stroke-width=".3">${ft(m.w)} × ${ft(m.d)}</text>`;}
+ /* grid bubbles */
+ s+=`<g font-size=".85" font-weight="700" text-anchor="middle">`;
+ ['A','B','C'].forEach((l,i)=>{const x=GX[i];s+=`<line x1="${x}" x2="${x}" y1="-2.2" y2="${Y(50)}" stroke="var(--acc)" stroke-width=".07" stroke-dasharray=".5 .3"/><circle cx="${x}" cy="-3" r=".85" fill="var(--paper)" stroke="var(--acc)" stroke-width=".12"/><text x="${x}" y="-2.7" fill="var(--acc)">${l}</text>`});
+ GY.forEach((v,i)=>{const y=Y(v);s+=`<line x1="36.2" x2="35" y1="${y}" y2="${y}" stroke="var(--acc)" stroke-width=".07" stroke-dasharray=".5 .3"/><circle cx="37.2" cy="${y}" r=".85" fill="var(--paper)" stroke="var(--acc)" stroke-width=".12"/><text x="37.2" y="${y+.3}" fill="var(--acc)">${i+1}</text>`});
+ s+=`</g>`;
+ s+=`<g stroke="var(--mute)" stroke-width=".08" fill="var(--mute)" font-size=".85">
+ <line x1="0" x2="35" y1="-5.2" y2="-5.2"/><line x1="0" x2="0" y1="-5.8" y2="-4.6"/><line x1="9" x2="9" y1="-5.8" y2="-4.6"/><line x1="35" x2="35" y1="-5.8" y2="-4.6"/>
+ <text x="4.5" y="-5.6" text-anchor="middle" stroke="none">9′ lane</text><text x="22" y="-5.6" text-anchor="middle" stroke="none">26′ building (14′ + 12′ bays)</text>
+ <line x1="-2.5" x2="-2.5" y1="0" y2="50"/><line x1="-3.1" x2="-1.9" y1="0" y2="0"/><line x1="-3.1" x2="-1.9" y1="50" y2="50"/>
+ <text x="-3.4" y="25" text-anchor="middle" stroke="none" transform="rotate(-90 -3.4 25)">50′ deep · bays 12′, 12′, 14′, 12′</text></g>`;
+ s+=`<text x="17.5" y="${Y(0)+2.6}" font-size="1.1" font-weight="700" text-anchor="middle" fill="var(--acc)">Front road ±0</text>`;
+ return s+'</svg>';
+}
+function siteSvg(){
+ const R=(x,y,w,d,f,extra='')=>`<rect x="${y}" y="${35-x-w}" width="${d}" height="${w}" fill="${f}" ${extra}/>`;
+ let s=`<svg viewBox="-24 -14 208 64" role="img" aria-label="Site plan">`;
+ s+=R(-12,-22,59,20,'#5d6166')+R(-12,152,59,20,'#5d6166');
+ s+=`<text x="-12" y="17.5" font-size="2.2" fill="#fff" text-anchor="middle" transform="rotate(-90 -12 17.5)">Front road</text><text x="162" y="17.5" font-size="2.2" fill="#fff" text-anchor="middle" transform="rotate(-90 162 17.5)">Back road</text>`;
+ s+=R(-10,0,10,150,'var(--stone)')+R(35,0,10,150,'var(--stone)');
+ s+=`<text x="75" y="-4" font-size="2" fill="var(--mute)" text-anchor="middle">Neighbouring plot</text><text x="75" y="42" font-size="2" fill="var(--mute)" text-anchor="middle">Neighbouring plot</text>`;
+ s+=R(0,0,35,150,'var(--paper)','stroke="var(--ink)" stroke-width=".5"');
+ s+=R(0,0,9,150,'var(--lane)')+R(0,60,17,90,'var(--lane)');
+ s+=R(9,0,26,50,'var(--retail)','stroke="var(--ink)" stroke-width=".6"')+R(9,0,18,6,'var(--circ)')+R(0,0,9,12,'var(--room)','stroke="var(--ink)" stroke-width=".3" stroke-dasharray="1 .6"');
+ s+=R(9,50,26,10,'var(--turf)');
+ for(let i=0;i<=9;i++)s+=`<line x1="${62+i*9}" x2="${62+i*9}" y1="0" y2="18" stroke="var(--ink)" stroke-width=".25"/>`;
+ for(let i=0;i<9;i++)s+=`<text x="${66.5+i*9}" y="9.7" font-size="2" text-anchor="middle" fill="var(--mute)">P${i+1}</text>`;
+ s+=`<text x="105" y="27" font-size="2.2" text-anchor="middle" fill="var(--ink)">17′ driveway, joined to the lane</text>`;
+ s+=`<text x="25" y="31.5" font-size="2" text-anchor="middle" fill="var(--ink)">9′ lane from the front road</text>`;
+ s+=`<path d="M150 35L150 18" stroke="var(--acc)" stroke-width="1.2"/><text x="148" y="24" font-size="1.8" text-anchor="end" fill="var(--acc)">Rear gate</text>`;
+ s+=`<path d="M0 35L0 26" stroke="var(--acc)" stroke-width="1.2"/><text x="1.5" y="24.8" font-size="1.6" fill="var(--acc)">Lane gate</text>`;
+ s+=`<text x="26" y="12" font-size="2.6" font-weight="700" text-anchor="middle" fill="var(--ink)">Building, 35′ front</text><text x="26" y="16" font-size="1.9" text-anchor="middle" fill="var(--mute)">B + G + 1 · steps at front</text>`;
+ s+=`<text x="55" y="13" font-size="1.9" text-anchor="middle" fill="var(--ink)" transform="rotate(-90 55 13)">Garden 10′</text>`;
+ s+=`<g stroke="var(--mute)" stroke-width=".15" fill="var(--mute)" font-size="2"><line x1="0" x2="150" y1="40" y2="40"/><line x1="0" x2="0" y1="38.8" y2="41.2"/><line x1="150" x2="150" y1="38.8" y2="41.2"/><line x1="50" x2="50" y1="38.8" y2="41.2"/>
+ <text x="25" y="44" text-anchor="middle" stroke="none">50′ built</text><text x="100" y="44" text-anchor="middle" stroke="none">100′ open: garden, 9 car bays, gates to both roads</text></g>`;
+ return s+'</svg>';
+}
+function sched(id){
+ const F=FL[id];
+ const rows=F.rooms.filter(m=>!m.bath&&!m.nolabel);
+ let tot=0;
+ for(const m of F.rooms)if(!m.bath&&!m.ext)tot+=m.w*m.d;
+ const body=rows.map(m=>{const a=Math.round(m.w*m.d);
+  return `<tr><td><span class="sw" style="background:var(--${m.k})"></span>${esc(m.n)}${m.k==='room'?' <span style="color:var(--mute)">+ bath</span>':''}${m.ext?' <span style="color:var(--mute)">(open)</span>':''}</td><td class="n">${ft(m.w)} × ${ft(m.d)}</td><td class="n">${a.toLocaleString('en-IN')}</td></tr>`}).join('');
+ return `<table><thead><tr><th>Space</th><th class="n">Size</th><th class="n">Sq ft</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td>Floor total</td><td class="n"></td><td class="n">${Math.round(tot).toLocaleString('en-IN')}</td></tr></tfoot></table>`;
+}
+const SUB={b:'Floor at −7′, ceiling slab at +4′, so 11′ floor to floor and about 9′6″ clear. Cardio faces the high windows on the lane side. Two stairs and the lift give exits to the road and the rear yard.',
+ g:'Floor at +4′ with 13′ floor to floor, leaving about 11′6″ under a false ceiling. Glass faces both the road and the lane. Columns B2 and B3 stand free in the showroom and become display columns. A side door on the lane takes stock deliveries.',
+ f:'Floor at +17′ with 11′ floor to floor. Rooms 1 and 2 face the road and span the full 35′, with Room 1 sitting over the lane gateway. Rooms 3–5 have windows onto the open part of the lane. Most bathrooms stack in one line between grid lines A and B for a single drainage run.',
+ s:'The 9′ lane runs the full 150′ and opens into a 17′ driveway behind the garden. Nine 9′ × 18′ bays sit along the right boundary. There are gates to both roads.'};
+const planBox=document.getElementById('planBox');
+function showPlan(id){
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===id));
+ planBox.setAttribute('aria-labelledby','t-'+id);
+ document.getElementById('schedS').textContent=SUB[id];
+ if(id==='s'){planBox.innerHTML=siteSvg();document.getElementById('schedT').textContent='Plot 35′ × 150′ = 5,250 sq ft';
+  document.getElementById('sched').innerHTML=`<table><thead><tr><th>Part</th><th class="n">Size</th><th class="n">Sq ft</th></tr></thead><tbody>
+  <tr><td><span class="sw" style="background:var(--retail)"></span>Building footprint</td><td class="n">26′ × 50′</td><td class="n">1,300</td></tr>
+  <tr><td><span class="sw" style="background:var(--room)"></span>Gateway (rooms above, lane below)</td><td class="n">9′ × 12′</td><td class="n">108</td></tr>
+  <tr><td><span class="sw" style="background:var(--lane)"></span>Lane, open part</td><td class="n">9′ × 138′</td><td class="n">1,242</td></tr>
+  <tr><td><span class="sw" style="background:var(--turf)"></span>Garden</td><td class="n">26′ × 10′</td><td class="n">260</td></tr>
+  <tr><td><span class="sw" style="background:var(--paper)"></span>Parking and driveway</td><td class="n">26′ × 90′</td><td class="n">2,340</td></tr></tbody>
+  <tfoot><tr><td>Plot</td><td class="n">35′ × 150′</td><td class="n">5,250</td></tr></tfoot></table><p class="note">Ground coverage is about 25%. The above-ground floors total about 2,600 sq ft, a FAR of about 0.5, so the bylaws leave plenty of room to add floors later.</p>`;return}
+ const F=FL[id];planBox.innerHTML=planSvg(id);
+ document.getElementById('schedT').textContent=F.name+' — '+F.use;
+ document.getElementById('sched').innerHTML=sched(id);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showPlan(b.dataset.f)));
+showPlan('b');
+
+/* ---------- section ---------- */
+{
+ const sy=z=>(42-z)*5.4;
+ let s=`<svg viewBox="0 0 520 290" role="img" aria-label="Building section with levels">`;
+ s+=`<rect x="0" y="${sy(0)}" width="520" height="${290-sy(0)}" fill="var(--stone)"/>`;
+ const bx=110,bw=210;
+ s+=`<rect x="40" y="${sy(0)-3}" width="${bx-40}" height="3" fill="var(--lane)"/><text x="75" y="${sy(0)-8}" text-anchor="middle" font-size="13" fill="var(--mute)">lane ±0</text>`;
+ const fl=[[-7,4,'var(--gym)','Gym'],[4,17,'var(--retail)','Showroom'],[17,28,'var(--room)','Rooms']];
+ for(const f of fl)s+=`<rect x="${bx}" y="${sy(f[1])}" width="${bw}" height="${(f[1]-f[0])*5.4}" fill="${f[2]}" stroke="var(--ink)" stroke-width="1.5"/><text x="${bx+bw/2}" y="${sy((f[0]+f[1])/2)+5}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">${f[3]} · ${f[1]-f[0]}′</text>`;
+ s+=`<rect x="${bx-2}" y="${sy(3.5)}" width="5" height="${3*5.4}" fill="#4c86b0"/>`;
+ s+=`<rect x="${bx}" y="${sy(31.5)}" width="${bw}" height="${3.5*5.4}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+ s+=`<rect x="${bx+bw-46}" y="${sy(37)}" width="46" height="${5.5*5.4}" fill="var(--stair)" stroke="var(--ink)" stroke-width="1.5"/>`;
+ s+=`<line x1="0" x2="520" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--acc)" stroke-width="2"/>`;
+ const lv=[['Stair room',37],['Parapet',31.5],['Roof',28],['First floor',17],['Ground floor',4],['Road',0],['Basement floor',-7]];
+ for(const [n,z] of lv)s+=`<line x1="${bx+bw}" x2="${bx+bw+16}" y1="${sy(z)}" y2="${sy(z)}" stroke="var(--mute)"/><text x="${bx+bw+20}" y="${sy(z)+5}" font-size="14" fill="var(--ink)">${n} <tspan fill="var(--mute)">${z>0?'+':''}${z}′</tspan></text>`;
+ s+=`<text x="${bx+8}" y="${sy(2)+4}" font-size="12" fill="var(--ink)">high windows</text>`;
+ document.getElementById('section').innerHTML=s+'</svg>';
+}
+
+/* ---------- 3D ---------- */
+const host=document.getElementById('viewer');
+if(!window.THREE||!THREE.OrbitControls){document.getElementById('load').textContent='The 3D model could not load in this viewer. The plans below are complete.'}
+else{
+ const T=THREE;
+ const renderer=new T.WebGLRenderer({antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputEncoding=T.sRGBEncoding;
+ host.prepend(renderer.domElement);document.getElementById('load').remove();
+ const scene=new T.Scene();scene.background=new T.Color('#c9d6df');scene.fog=new T.Fog('#c9d6df',260,520);
+ const cam=new T.PerspectiveCamera(40,1,1,1200);
+ const ctl=new T.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=12;ctl.maxDistance=420;
+ scene.add(new T.HemisphereLight('#eef4f8','#8c7f6c',.6));
+ const sun=new T.DirectionalLight('#fff1df',1.05);sun.position.set(-70,110,60);sun.castShadow=true;
+ sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:10,far:400});sun.shadow.bias=-.0008;
+ sun.target.position.set(0,0,-60);scene.add(sun,sun.target);
+ const M={};const mat=(k,c,o={})=>M[k]=new T.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+ mat('plaster','#dcd5ca');mat('clad','#4a4f55',{roughness:.55});mat('glow','#ffe2b0',{emissive:'#ffd08a',emissiveIntensity:.8});mat('stone','#a8967f');mat('terra','#b5583f');mat('fascia','#2d343b',{roughness:.5});
+ mat('glass','#7fa3ba',{roughness:.08,metalness:.3,transparent:true,opacity:.42});mat('glass2','#3d5566',{roughness:.1,metalness:.4});
+ mat('mullion','#30363c',{roughness:.4,metalness:.5});mat('slab','#cfc9bf');mat('door','#5a4636');mat('col','#8d8478');
+ mat('grass','#8fae6f');mat('land','#a9a08b');mat('asph','#55595d');mat('pave','#b3ac9f');mat('lane','#9c958a');mat('bwall','#d2cabd');mat('line','#f4f1ea');
+ mat('wood','#a8774f');mat('bed','#f3f0ea');mat('sofa','#6d7b88');mat('display','#e0d8cc');mat('shelf','#8f7c66');mat('rack','#3a4046',{metalness:.4,roughness:.5});
+ mat('machine','#2c3136',{roughness:.5});mat('metal','#8a939b',{metalness:.4,roughness:.5});mat('mat','#3f6d8c');mat('plant','#4f7a3a');mat('trunk','#6b5440');
+ mat('solar','#1f3550',{roughness:.25,metalness:.5});mat('tank','#2a2d30');mat('wall','#f2efe9');mat('step','#bdb6ab');
+ const TILE={gym:'#565c63',turf:'#5f8a4a',wet:'#cfe0ea',circ:'#d9d4cc',retail:'#efe9df',room:'#c49d78',svc:'#cfc8bc',stair:'#bdb6ab'};
+ for(const k in TILE)mat('t_'+k,TILE[k]);
+ const geo=new T.BoxGeometry(1,1,1);
+ const box=(x0,y0,x1,y1,z0,z1,m,g)=>{const e=new T.Mesh(geo,typeof m==='string'?M[m]:m);
+  e.scale.set(Math.max(Math.abs(x1-x0),.01),Math.max(Math.abs(z1-z0),.01),Math.max(Math.abs(y1-y0),.01));
+  e.position.set((x0+x1)/2-17.5,(z0+z1)/2,-(y0+y1)/2);e.castShadow=e.receiveShadow=true;(g||scene).add(e);return e};
+ const plane=(x0,y0,x1,y1,z,m,g)=>{const e=new T.Mesh(new T.PlaneGeometry(x1-x0,y1-y0),M[m]);e.rotation.x=-Math.PI/2;e.position.set((x0+x1)/2-17.5,z,-(y0+y1)/2);e.receiveShadow=true;(g||scene).add(e);return e};
+ function signTex(txt,sub,w,h,bg,fg){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);
+  x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';let fs=Math.round(h*.42);x.font='700 '+fs+'px Archivo, Arial, sans-serif';while(x.measureText(txt).width>w*.86&&fs>8){fs--;x.font='700 '+fs+'px Archivo, Arial, sans-serif'}x.fillText(txt,w/2,sub?h*.4:h/2);
+  if(sub){x.font='500 '+Math.round(h*.2)+'px Archivo, Arial, sans-serif';x.globalAlpha=.85;x.fillText(sub,w/2,h*.78)}
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return new T.MeshStandardMaterial({map:t,roughness:.6})}
+
+ /* site */
+ const site=new T.Group();scene.add(site);
+ plane(-130,-70,165,0,0,'land',site);plane(-130,50,165,260,0,'land',site);plane(-130,0,9,50,0,'land',site);plane(35,0,165,50,0,'land',site);
+ plane(-130,-34,165,-4,.04,'asph',site);plane(-130,-4,165,0,.06,'pave',site);
+ plane(-130,153,165,183,.04,'asph',site);plane(-130,150,165,153,.06,'pave',site);
+ for(let x=-120;x<160;x+=14){box(x,-19.3,x+6,-18.7,.05,.09,'line',site);box(x,167.7,x+6,168.3,.05,.09,'line',site)}
+ plane(0,0,9,150,.07,'lane',site);plane(9,50,35,60,.05,'grass',site);plane(9,60,35,150,.05,'pave',site);
+ for(let i=0;i<=9;i++)box(17,62+i*9-.15,35,62+i*9+.15,.06,.1,'line',site);
+ box(-.5,0,0,150,0,6,'bwall',site);box(34.5,50,35,150,0,6,'bwall',site);box(17,149.5,35,150,0,6,'bwall',site);
+ for(let x=.5;x<17;x+=.9)box(x,149.6,x+.18,149.9,0,5.4,'mullion',site);box(0,149.5,17,150,5.2,5.6,'mullion',site);
+ for(let y=.3;y<8.6;y+=.9)box(0,y,.25,y+.15,0,5.4,'mullion',site);
+ const tree=(x,y,s=1)=>{box(x-.35,y-.35,x+.35,y+.35,0,6*s,'trunk',site);const c=new T.Mesh(new T.IcosahedronGeometry(4.2*s,1),M.plant);c.position.set(x-17.5,8.5*s,-y);c.castShadow=true;site.add(c)};
+ tree(15,55,.85);tree(28,55,.85);tree(-14,-2,.9);tree(48,-2,.9);tree(-44,-2,.9);tree(78,-2,.9);
+ const car=(x,y,c,rot)=>{const g=new T.Group();const m=new T.MeshStandardMaterial({color:c,roughness:.35,metalness:.4});
+  const b1=new T.Mesh(geo,m);b1.scale.set(6,2.2,14);b1.position.y=1.6;const b2=new T.Mesh(geo,M.glass2);b2.scale.set(5.4,1.8,7);b2.position.set(0,3.4,.6);
+  for(const p of[b1,b2]){p.castShadow=true;g.add(p)}g.position.set(x-17.5,0,-y);g.rotation.y=rot;site.add(g)};
+ car(26,66.5,'#8b2f2f',Math.PI/2);car(26,84.5,'#d9d9d6',Math.PI/2);car(26,111.5,'#2f4f6e',Math.PI/2);car(26,129.5,'#5d6166',Math.PI/2);
+ car(4.5,75,'#d9d9d6',0);car(-60,-26,'#d9d9d6',Math.PI/2);car(70,-12,'#8b2f2f',Math.PI/2);
+
+ /* floors */
+ const layers={};
+ function wallsFrom(F,z,h,g){
+  const t=.35;
+  const cut=(o,c,a,b)=>{let parts=[[Math.min(a,b),Math.max(a,b)]];
+   for(const d of F.doors){if(d.o!==o)continue;const dc=o==='h'?d.y:d.x,da=o==='h'?d.x:d.y;if(Math.abs(dc-c)>.01)continue;
+    const p0=Math.min(da,da+d.w),p1=Math.max(da,da+d.w);parts=parts.flatMap(([u,v])=>p1<=u||p0>=v?[[u,v]]:[[u,p0],[p1,v]].filter(q=>q[1]-q[0]>.05))}
+   return parts};
+  const add=(o,c,a,b,m)=>{for(const [u,v] of cut(o,c,a,b)){if(o==='h')box(u,c-t/2,v,c+t/2,z,z+h,m,g);else box(c-t/2,u,c+t/2,v,z,z+h,m,g)}};
+  for(const m of F.rooms){if(m.open)continue;
+   add('h',m.y,m.x,m.x+m.w,'wall');add('h',m.y+m.d,m.x,m.x+m.w,'wall');add('v',m.x,m.y,m.y+m.d,'wall');add('v',m.x+m.w,m.y,m.y+m.d,'wall')}
+  for(const p of F.peri)add(p[0],p[1],p[2],p[3],p[4]||'wall');
+ }
+ function stair3d(x0,y0,x1,y1,za,zb,g){
+  const ix0=x0+.5,ix1=x1-.4,iy0=y0+.4,iy1=y1-.4,fw=(ix1-ix0-.4)/2,ld=fw+.3,h=(zb-za)/2,n=Math.max(6,Math.round(h/.58)),
+   st=iy0+1.8,len=(iy1-ld)-st,t=len/n;
+  for(let i=0;i<n;i++){box(ix0,st+i*t,ix0+fw,st+(i+1)*t,Math.max(za,za+(i+1)*h/n-1.2),za+(i+1)*h/n,'step',g);
+   box(ix1-fw,(iy1-ld)-(i+1)*t,ix1,(iy1-ld)-i*t,Math.max(za+h,za+h+(i+1)*h/n-1.2),za+h+(i+1)*h/n,'step',g)}
+  box(ix0,iy1-ld,ix1,iy1,za+h-.6,za+h,'step',g);box(ix0,iy0,ix1,st,za-.4,za,'step',g)}
+ const SR={b:[[-7,0],[-7,4]],g:[[0,17],[4,17]],f:[[17,28.6],null]};
+ for(const id of['b','g','f']){
+  const F=FL[id],z=F.z,common=new T.Group(),full=new T.Group(),cutg=new T.Group();
+  for(const f of F.foot)box(f[0],f[1],f[2],f[3],z-.5,z,'slab',common);
+  for(const m of F.rooms){if(m.ext)continue;const e=box(m.x+.05,m.y+.05,m.x+m.w-.05,m.y+m.d-.05,z,z+(m.bath?.08:.04),'t_'+m.k,common);e.castShadow=false}
+  for(const i of F.items){
+   if(i.m==='bed'){box(i.x,i.y,i.x+i.w,i.y+i.d,z,z+1.6,'bed',common);box(i.x,i.y,i.x+.35,i.y+i.d,z,z+3.4,'wood',common);continue}
+   box(i.x,i.y,i.x+i.w,i.y+i.d,z,z+i.h,i.m,common)}
+  STAIRS.forEach((s,i)=>{const lv=SR[id][i];if(lv)stair3d(...s,lv[0],lv[1],common)});
+  for(const c of cols(id)){if(id==='g'&&c[1]===0&&c[0]<27)continue;box(c[0],c[1],c[2],c[3],z,z+F.h,'col',common)}
+  wallsFrom(F,z,4.2,cutg);
+  layers[id]={common,full,cutg};scene.add(common,full,cutg);
+ }
+ /* basement: exposed walls above ground + high windows (shown with the building) */
+ {const g=layers.b.full;
+  box(9,6,27,6.75,-7.5,4,'stone',g);box(9,6,9.75,50,-7.5,4,'stone',g);box(9,49.25,35,50,-7.5,4,'stone',g);box(34.25,0,35,50,-7.5,4,'stone',g);box(27,0,35,.75,-7.5,0,'stone',g);
+  for(const [a,b] of[[6.8,11],[13,23],[25,37],[39,48.5]]){box(8.85,a,9,b,.6,3.4,'glass2',g);box(8.6,a-.2,9,b+.2,.4,.6,'slab',g)}
+  for(const [a,b] of[[11,17],[20,26]]){box(a,50,b,50.15,.6,3.4,'glass2',g);box(a-.2,50,b+.2,50.4,.4,.6,'slab',g)}
+ }
+ /* ground floor shell */
+ {const g=layers.g.full;
+  box(34.25,6,35,50,4,17,'plaster',g);
+  for(let i=0;i<7;i++){const y=i*5.5/7;box(9,y,27,6,0,(i+1)*4/7,'step',g)}
+  for(const x of[9,23])box(x===9?9:22.625,0,x===9?9.75:23.375,1.5,0,17,'clad',g);
+  box(0,0,.9,1.5,0,17,'clad',g);box(0,10.5,.9,12,0,17,'clad',g);box(0,-.35,9.75,.4,15.4,17,'clad',g);
+  for(let x=1.1;x<8.8;x+=.55)box(x,2,x+.32,2.2,.25,7.4,'wood',g);box(.9,1.95,9,2.25,7.4,7.7,'mullion',g);box(.9,1.95,9,2.25,0,.25,'mullion',g);
+  for(const y of[3,8])box(2,y,7,y+.35,16.3,16.45,'glow',g);
+  box(9.75,6,27,6.25,4,15.6,'glass',g);for(let k=0;k<=4;k++){const xm=9.75+k*17.25/4;box(xm-.15,5.9,xm+.15,6.35,4,15.6,'mullion',g)}
+  box(9.75,6,27,6.75,15.6,17,'fascia',g);
+  const sh=signTex('SHOWROOM','',1024,128,'#2d343b','#f3efe8');box(10,-.2,22.4,-.02,15.5,16.9,sh,g);box(9,-.3,27,.2,15.4,15.5,'fascia',g);
+  box(9,6.75,9.25,33.25,4.3,15.6,'glass',g);for(let y=6.75;y<=33.3;y+=26.5/6)box(8.9,y-.15,9.35,y+.15,4,15.6,'mullion',g);
+  box(9,33.25,9.75,50,4,17,'plaster',g);box(8.85,44,9,47,4,11.5,'door',g);
+  box(9,49.25,35,50,4,17,'plaster',g);box(29,50,32,50.15,4,11.5,'door',g);box(21,50,26,50.12,8,13,'glass2',g);
+  for(let i=0;i<6;i++)box(28.5,50,32.5,50+(6-i)*.85,0,(i+1)*.667,'step',g);
+  /* stair tower front, road level entry */
+  box(27,0,35,.75,0,28.6,'plaster',g);box(27,0,27.75,6,0,17,'plaster',g);
+  box(32.2,-.12,34.8,0,0,7.5,'door',g);box(27.9,-.12,31.7,0,0,7.5,'glass2',g);box(27,-3.2,35.4,0,7.8,8.2,'fascia',g);
+  const ss=signTex('GYM · ROOMS','entry at road level',512,192,'#c8553d','#ffffff');box(27.6,-.25,34.4,-.05,8.8,11.6,ss,g);
+  box(30.4,-.12,31.6,0,13,26,'glass2',g);
+ }
+ /* first floor shell */
+ {const g=layers.f.full;
+  box(34.25,0,35,50,17,28,'plaster',g);box(0,0,27,.75,17,28,'plaster',g);box(9,49.25,35,50,17,28,'plaster',g);box(9,12,9.75,50,17,28,'plaster',g);box(0,0,.75,12,17,28,'plaster',g);box(0,11.25,9.75,12,17,28,'plaster',g);box(0,-.5,27,0,16.6,17.2,'terra',g);
+  const frame=(o,a,b,z0,z1,face,dir)=>{const d=1.4*dir,t=.6;
+   if(o==='h'){box(a,face,b,face,z0,z1,'glass2',g);box(a-t,face+d,b+t,face,z1,z1+t,'terra',g);box(a-t,face+d,b+t,face,z0-t,z0,'terra',g);box(a-t,face+d,a,face,z0-t,z1+t,'terra',g);box(b,face+d,b+t,face,z0-t,z1+t,'terra',g);
+    for(let k=1;k<5;k++){const xf=a+k*(b-a)/5;box(xf-.08,face+d*.85,xf+.08,face+d*.7,z0,z1,'wood',g)}}
+   else{box(face,a,face,b,z0,z1,'glass2',g);box(face+d,a-t,face,b+t,z1,z1+t,'terra',g);box(face+d,a-t,face,b+t,z0-t,z0,'terra',g);box(face+d,a-t,face,a,z0-t,z1+t,'terra',g);box(face+d,b,face,b+t,z0-t,z1+t,'terra',g)}};
+  frame('h',2,10,19.5,26,-.1,-1);frame('h',13,21,19.5,26,-.1,-1);frame('h',23.6,26.4,19.5,26,-.1,-1);
+  for(const [a,b] of[[16,24],[28,36],[40,47]])frame('v',a,b,19.5,26,8.9,-1);
+  box(11,50,17,50.12,19.5,26,'glass2',g);box(30.4,50,31.6,50.12,18,27,'glass2',g);
+ }
+ /* roof */
+ const roof=new T.Group();scene.add(roof);
+ {const g=roof,z=28,pz=28.6,ph=3;
+  box(0,0,35,12,z,pz,'slab',g);box(9,12,35,50,z,pz,'slab',g);
+  box(0,0,35,.6,pz,pz+ph,'plaster',g);box(9,49.4,35,50,pz,pz+ph,'plaster',g);box(0,0,.6,12,pz,pz+ph,'plaster',g);box(0,11.4,9.6,12,pz,pz+ph,'plaster',g);box(9,12,9.6,50,pz,pz+ph,'plaster',g);box(34.4,0,35,50,pz,pz+ph,'plaster',g);
+  box(0,-.1,27,.6,pz+ph-.5,pz+ph,'terra',g);
+  box(27,0,35,23,pz,37,'plaster',g);box(26.88,14,27,17,pz,pz+7,'door',g);
+  for(const [x,y] of[[29.5,5],[32.5,5],[29.5,10]]){const c=new T.Mesh(new T.CylinderGeometry(1.3,1.3,4,20),M.tank);c.position.set(x-17.5,37+2,-y);c.castShadow=true;g.add(c)}
+  for(let row=0;row<4;row++)for(let k=0;k<3;k++){const cx=12.5+k*5.2,cy=4+row*6;const p=new T.Mesh(geo,M.solar);p.scale.set(4.8,.15,3.4);p.position.set(cx-17.5,pz+1.4,-cy);p.rotation.x=-.3;p.castShadow=true;g.add(p);box(cx-2.2,cy-.2,cx+2.2,cy+.2,pz,pz+1,'metal',g)}
+  for(let k=0;k<3;k++)box(12+k*4.2,40,15+k*4.2,42,pz,pz+2.3,'metal',g);
+ }
+ /* labels */
+ let tags=[];
+ const setTags=list=>{tags.forEach(t=>t.el.remove());tags=list.map(([txt,x,y,z])=>{const el=document.createElement('div');el.className='tag';el.textContent=txt;host.appendChild(el);return{el,v:new T.Vector3(x-17.5,z,-y)}})};
+ const roomTags=id=>{const F=FL[id];return F.rooms.filter(m=>!m.nolabel&&!m.bath&&(!m.small||m.n==='Lift')).map(m=>[m.n.split(' · ')[0],m.x+m.w/2,m.y+m.d/2,F.z+(m.k==='stair'?8:5.5)])};
+ const VIEWS={
+  ext:{p:[-52,26,52],t:[-2,10,-22],tags:[['Lane gateway',4.5,1,10],['Showroom entrance',18,3,9],['Gym & rooms entrance',31,0,4],['Gym windows',9,22,3]],t1:'Street view.',t2:'One facade across the full 35′. On the left a clad gateway with a wooden sliding gate leads to the lane. Steps under the porch lead up to the showroom, and on the right is the road-level door to the gym and rooms.'},
+  lane:{p:[-44,16,14],t:[2,7,-30],tags:[['Gym windows above the lane',9,18,2.2],['Showroom glass',9,20,10],['Room windows',9,30,23]],t1:'From the lane.',t2:'The building stands 4′ above the lane, which gives the gym a band of windows. The showroom glass and the room windows face the lane too.'},
+  b:{p:[-34,54,22],t:[4,-6,-25],tags:roomTags('b'),t1:'Basement gym.',t2:'Cardio along the lane windows, strength in the middle, changing rooms at the back, and stairs and a lift on the right.'},
+  g:{p:[-34,62,26],t:[4,4,-24],tags:roomTags('g'),t1:'Ground floor showroom.',t2:'Open sales floor with two free-standing columns, a cash and trial area, and stock, office and WC at the back.'},
+  f:{p:[-34,66,24],t:[4,17,-25],tags:roomTags('f'),t1:'First floor rooms.',t2:'Five rooms, each with a bath. Rooms 1 and 2 face the road, and Room 1 sits over the lane gateway. A corridor, the lift and both stairs are on the right.'},
+  site:{p:[-120,150,40],t:[0,0,-78],tags:[['Front road',17.5,-18,1],['Building',22,25,33],['9′ lane',4.5,30,2],['Garden',22,55,3],['Parking · 9 cars',26,100,4],['Rear gate',8,150,7],['Back road',17.5,168,1]],t1:'Whole plot.',t2:'The lane runs from the front road to a driveway behind the garden, with nine bays along the right and a gate to the back road.'}
+ };
+ let anim=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function setView(v){
+  const V=VIEWS[v];
+  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  const order=['b','g','f'],lvl=order.indexOf(v);
+  order.forEach((id,i)=>{const L=layers[id];
+   if(lvl<0||i<lvl){L.full.visible=true;L.common.visible=id!=='b';L.cutg.visible=false}
+   else if(i===lvl){L.full.visible=false;L.common.visible=true;L.cutg.visible=true}
+   else{L.full.visible=L.common.visible=L.cutg.visible=false}});
+  roof.visible=lvl<0;
+  setTags(V.tags);
+  document.getElementById('hintT').textContent=V.t1;document.getElementById('hintS').textContent=' '+V.t2;
+  const to={p:new T.Vector3(...V.p),t:new T.Vector3(...V.t)};
+  if(reduce){cam.position.copy(to.p);ctl.target.copy(to.t);anim=null}else anim={from:{p:cam.position.clone(),t:ctl.target.clone()},to,s:performance.now()};
+ }
+ document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+ cam.position.set(...VIEWS.ext.p);ctl.target.set(...VIEWS.ext.t);
+ setView('ext');
+ const size=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?55:40;cam.updateProjectionMatrix()};
+ const ro=new ResizeObserver(size);ro.observe(host);size();
+ const tmp=new T.Vector3();
+ function loop(now){
+  if(anim){const k=Math.min(1,(now-anim.s)/900),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+   cam.position.lerpVectors(anim.from.p,anim.to.p,e);ctl.target.lerpVectors(anim.from.t,anim.to.t,e);if(k>=1)anim=null}
+  ctl.update();renderer.render(scene,cam);
+  const w=host.clientWidth,h=host.clientHeight;
+  for(const t of tags){tmp.copy(t.v).project(cam);if(tmp.z>1||Math.abs(tmp.x)>1.1||Math.abs(tmp.y)>1.1){t.el.style.display='none';continue}
+   t.el.style.display='';t.el.style.left=((tmp.x+1)/2*w)+'px';t.el.style.top=((1-tmp.y)/2*h)+'px'}
+  requestAnimationFrame(loop)}
+ requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
